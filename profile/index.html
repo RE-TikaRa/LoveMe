@@ -1,0 +1,870 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>个人中心 - 莱蜜中医养生</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <style>
+        /* 基础样式 - 继承home.html */
+        :root {
+            --primary-color: #5d9e7f;
+            --secondary-color: #8ba888;
+            --accent-color: #d4b483;
+            --text-color: #333;
+            --light-bg: #f8f5ee;
+            --card-bg: #fff;
+        }
+      
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+      
+        body {
+            font-family: 'PingFang SC', 'Microsoft YaHei', sans-serif;
+            color: var(--text-color);
+            background-color: var(--light-bg);
+            line-height: 1.6;
+        }
+      
+        /* 布局样式 */
+        .container {
+            display: flex;
+            min-height: 100vh;
+        }
+      
+        /* 侧边导航栏 */
+        .sidebar {
+            width: 250px;
+            background: linear-gradient(135deg, #2d6a4e, #5d9e7f);
+            color: white;
+            padding: 30px 0;
+            box-shadow: 2px 0 10px rgba(0,0,0,0.1);
+            position: fixed;
+            height: 100vh;
+        }
+
+        /* LOGO样式 */
+        .logo {
+            text-align: center;
+            margin-bottom: 40px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .logo-img {
+            width: 80px;
+            height: auto;
+            margin-bottom: 10px;
+        }
+
+        .logo h1 {
+            font-size: 24px;
+            color: var(--accent-color);
+            margin: 0;
+            padding: 0;
+            text-align: center;
+            width: 100%;
+        }
+      
+        .logo i {
+            font-size: 36px;
+            color: var(--accent-color);
+        }
+      
+        .nav-menu {
+            list-style: none;
+        }
+      
+        .nav-menu li {
+            margin-bottom: 10px;
+        }
+      
+        .nav-menu a {
+            display: block;
+            color: white;
+            text-decoration: none;
+            padding: 12px 30px;
+            font-size: 16px;
+            transition: all 0.3s;
+        }
+      
+        .nav-menu a:hover, .nav-menu a.active {
+            background-color: rgba(255,255,255,0.1);
+            border-left: 4px solid var(--accent-color);
+        }
+      
+        .nav-menu i {
+            margin-right: 10px;
+            width: 20px;
+            text-align: center;
+        }
+
+        .nav-menu li:last-child {
+            margin-top: 30px;
+            position: relative;
+        }
+
+        .nav-menu li:last-child::before {
+            content: "";
+            display: block;
+            width: 80%;
+            height: 1px;
+            background: rgba(255,255,255,0.2);
+            margin: 15px auto;
+        }
+      
+        /* 主内容区域 */
+        .main-content {
+            margin-left: 250px;
+            flex: 1;
+            padding: 30px;
+        }
+      
+        /* 欢迎横幅 */
+        .welcome-banner {
+            background: linear-gradient(135deg, #5d9e7f, #8ba888);
+            color: white;
+            padding: 30px;
+            border-radius: 10px;
+            margin-bottom: 30px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+            position: relative;
+            overflow: hidden;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+      
+        .banner-text h2 {
+            font-size: 28px;
+            margin-bottom: 10px;
+        }
+      
+        .banner-text p {
+            max-width: 600px;
+            opacity: 0.9;
+        }
+
+        .user-avatar {
+            width: 100px;
+            height: 100px;
+            border-radius: 50%;
+            background-color: rgba(255,255,255,0.2);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 40px;
+            color: white;
+            border: 3px solid var(--accent-color);
+        }
+      
+        /* 主模块卡片 */
+        .section-title {
+            font-size: 24px;
+            color: var(--primary-color);
+            margin: 30px 0 20px;
+            padding-bottom: 10px;
+            border-bottom: 2px solid #eee;
+            display: flex;
+            align-items: center;
+        }
+      
+        .section-title i {
+            margin-right: 10px;
+            font-size: 28px;
+            color: var(--primary-color);
+        }
+
+        /* 表单卡片 */
+        .form-card {
+            background-color: var(--card-bg);
+            border-radius: 10px;
+            padding: 30px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+            margin-bottom: 30px;
+            transition: all 0.3s;
+        }
+
+        .form-card:hover {
+            box-shadow: 0 8px 20px rgba(0,0,0,0.1);
+        }
+
+        /* 表单样式 */
+        .form-group {
+            margin-bottom: 25px;
+        }
+
+        .form-label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: bold;
+            color: var(--primary-color);
+        }
+
+        .form-control {
+            width: 100%;
+            padding: 12px 15px;
+            border: 1px solid #ddd;
+            border-radius: 6px;
+            font-size: 16px;
+            transition: all 0.3s;
+            font-family: inherit;
+        }
+
+        .form-control:focus {
+            border-color: var(--primary-color);
+            box-shadow: 0 0 0 3px rgba(93, 158, 127, 0.2);
+            outline: none;
+        }
+
+        .form-row {
+            display: flex;
+            gap: 20px;
+        }
+
+        .form-col {
+            flex: 1;
+        }
+
+        .form-note {
+            font-size: 14px;
+            color: #888;
+            margin-top: 5px;
+        }
+
+        /* 单选按钮组 */
+        .radio-group {
+            display: flex;
+            gap: 20px;
+        }
+
+        .radio-option {
+            display: flex;
+            align-items: center;
+        }
+
+        .radio-option input[type="radio"] {
+            margin-right: 8px;
+        }
+
+        /* 按钮样式 */
+        .btn {
+            display: inline-block;
+            background-color: var(--primary-color);
+            color: white;
+            padding: 12px 30px;
+            border-radius: 6px;
+            text-decoration: none;
+            font-weight: bold;
+            border: none;
+            cursor: pointer;
+            transition: all 0.3s;
+            font-size: 16px;
+        }
+
+        .btn:hover {
+            background-color: #4a7d65;
+            transform: translateY(-2px);
+            box-shadow: 0 5px 10px rgba(0,0,0,0.1);
+        }
+
+        .btn-block {
+            display: block;
+            width: 100%;
+        }
+
+        /* 健康信息卡片 */
+        .health-stats {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 20px;
+            margin-top: 20px;
+        }
+
+        .health-stat {
+            background-color: var(--card-bg);
+            border-radius: 10px;
+            padding: 15px;
+            text-align: center;
+            box-shadow: 0 3px 10px rgba(0,0,0,0.05);
+        }
+
+        .health-stat-value {
+            font-size: 24px;
+            font-weight: bold;
+            color: var(--primary-color);
+            margin: 10px 0;
+        }
+
+        .health-stat-label {
+            font-size: 14px;
+            color: #666;
+        }
+
+        /* BMI指示器 */
+        .bmi-indicator {
+            height: 10px;
+            background: #f0f0f0;
+            border-radius: 5px;
+            margin-top: 15px;
+            overflow: hidden;
+            position: relative;
+        }
+
+        .bmi-range {
+            position: absolute;
+            height: 100%;
+            background-color: var(--primary-color);
+        }
+
+        .bmi-labels {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 5px;
+            font-size: 12px;
+            color: #888;
+        }
+
+        /* 响应式设计 */
+        @media (max-width: 992px) {
+            .sidebar {
+                width: 70px;
+                padding: 20px 0;
+            }
+          
+            .logo h1, .nav-menu span {
+                display: none;
+            }
+          
+            .nav-menu a {
+                text-align: center;
+                padding: 15px 0;
+            }
+          
+            .nav-menu i {
+                margin-right: 0;
+                font-size: 20px;
+            }
+          
+            .main-content {
+                margin-left: 70px;
+            }
+        }
+      
+        @media (max-width: 768px) {
+            .welcome-banner {
+                flex-direction: column;
+                text-align: center;
+                padding-bottom: 20px;
+            }
+
+            .user-avatar {
+                margin-top: 15px;
+            }
+
+            .form-row {
+                flex-direction: column;
+                gap: 15px;
+            }
+
+            .health-stats {
+                grid-template-columns: 1fr 1fr;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .health-stats {
+                grid-template-columns: 1fr;
+            }
+
+            .radio-group {
+                flex-direction: column;
+                gap: 10px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <aside class="sidebar">
+            <div class="logo">
+                <img src="../img/莱蜜LOGO.png" alt="莱蜜LOGO" class="logo-img">
+                <h1>莱 蜜</h1>
+            </div>
+            <ul class="nav-menu">
+                <li><a href="../index.html"><i class="fas fa-home"></i><span>首页</span></a></li>
+                <li><a href="../test/index.html"><i class="fas fa-clipboard-check"></i><span>体质测试</span></a></li>
+                <li><a href="../results/index.html"><i class="fas fa-chart-pie"></i><span>测试记录</span></a></li>
+                <li><a href="../plan/index.html"><i class="fas fa-calendar-alt"></i><span>调理规划</span></a></li>
+                <li><a href="../profile/index.html" class="active"><i class="fas fa-user-circle"></i><span>个人中心</span></a></li>
+            </ul>                    
+        </aside>
+      
+        <!-- 主内容区域 -->
+        <main class="main-content">
+            <!-- 欢迎横幅 -->
+            <section class="welcome-banner">
+                <div class="banner-text">
+                    <h2>个人健康档案</h2>
+                    <p>完善您的健康信息，获取更精准的中医调理建议</p>
+                </div>
+                <div class="user-avatar">
+                    <i class="fas fa-user"></i>
+                </div>
+            </section>
+
+            <!-- 基本信息表单 -->
+            <section>
+                <h2 class="section-title"><i class="fas fa-user-edit"></i>基本信息</h2>
+                <form class="form-card" id="profileForm">
+                    <div class="form-row">
+                        <div class="form-col">
+                            <div class="form-group">
+                                <label for="username" class="form-label">用户名</label>
+                                <input type="text" id="username" class="form-control" placeholder="请输入您的用户名">
+                            </div>
+                        </div>
+                        <div class="form-col">
+                            <div class="form-group">
+                                <label for="birthdate" class="form-label">出生日期</label>
+                                <input type="date" id="birthdate" class="form-control">
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label class="form-label">性别</label>
+                        <div class="radio-group">
+                            <label class="radio-option">
+                                <input type="radio" name="gender" value="male" checked> 男
+                            </label>
+                            <label class="radio-option">
+                                <input type="radio" name="gender" value="female"> 女
+                            </label>
+                        </div>
+                    </div>
+
+                    <div class="form-row">
+                        <div class="form-col">
+                            <div class="form-group">
+                                <label for="height" class="form-label">身高(cm)</label>
+                                <input type="number" id="height" class="form-control" placeholder="170" min="100" max="250">
+                            </div>
+                        </div>
+                        <div class="form-col">
+                            <div class="form-group">
+                                <label for="weight" class="form-label">体重(kg)</label>
+                                <input type="number" id="weight" class="form-control" placeholder="65" min="30" max="200">
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="constitution" class="form-label">中医体质类型</label>
+                        <select id="constitution" class="form-control">
+                            <option value="">请选择您的体质类型(可选)</option>
+                            <option value="平和质">平和质</option>
+                            <option value="气虚质">气虚质</option>
+                            <option value="阳虚质">阳虚质</option>
+                            <option value="阴虚质">阴虚质</option>
+                            <option value="痰湿质">痰湿质</option>
+                            <option value="湿热质">湿热质</option>
+                            <option value="血瘀质">血瘀质</option>
+                            <option value="气郁质">气郁质</option>
+                            <option value="特禀质">特禀质</option>
+                        </select>
+                        <p class="form-note">如果不确定体质类型，可先进行<a href="../test/index.html" style="color: var(--primary-color);">中医体质测试</a></p>
+                    </div>
+
+                    <button type="submit" class="btn btn-block">保存信息</button>
+                </form>
+            </section>
+
+            <!-- 健康数据部分 -->
+            <section>
+                <h2 class="section-title"><i class="fas fa-heartbeat"></i>健康数据</h2>
+                <div class="form-card">
+                    <div id="bmiResult" style="display: none;">
+                        <div class="health-stats">
+                            <div class="health-stat">
+                                <div class="health-stat-value" id="bmiValue">--</div>
+                                <div class="health-stat-label">BMI指数</div>
+                            </div>
+                            <div class="health-stat">
+                                <div class="health-stat-value" id="bmiStatus">--</div>
+                                <div class="health-stat-label">健康状况</div>
+                            </div>
+                            <div class="health-stat">
+                                <div class="health-stat-value" id="suggestWeight">--</div>
+                                <div class="health-stat-label">建议体重(kg)</div>
+                            </div>
+                        </div>
+
+                        <div class="bmi-indicator">
+                            <div class="bmi-range" id="bmiRange"></div>
+                            <div class="bmi-labels">
+                                <span>偏瘦(&lt;18.5)</span>
+                                <span>正常(18.5-24)</span>
+                                <span>过重(24-28)</span>
+                                <span>肥胖(≥28)</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div id="noDataMessage" style="text-align: center; padding: 30px 0;">
+                        <p style="color: #666;">请输入您的身高和体重以查看健康数据分析</p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- 生活习惯记录 -->
+            <section>
+                <h2 class="section-title"><i class="fas fa-clipboard-list"></i>生活习惯记录</h2>
+                <div class="form-card">
+                    <div class="form-group">
+                        <label for="sleepTime" class="form-label">每日平均睡眠时间</label>
+                        <select id="sleepTime" class="form-control">
+                            <option value="">请选择</option>
+                            <option value="6">少于6小时</option>
+                            <option value="6-7">6-7小时</option>
+                            <option value="7-8">7-8小时</option>
+                            <option value=">8">多于8小时</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="exercise" class="form-label">每周运动频率</label>
+                        <select id="exercise" class="form-control">
+                            <option value="">请选择</option>
+                            <option value="0">几乎不运动</option>
+                            <option value="1-2">1-2次</option>
+                            <option value="3-4">3-4次</option>
+                            <option value=">4">4次以上</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="diet" class="form-label">饮食习惯</label>
+                        <select id="diet" class="form-control">
+                            <option value="">请选择</option>
+                            <option value="vegetarian">素食为主</option>
+                            <option value="balanced">荤素均衡</option>
+                            <option value="meat">荤食为主</option>
+                            <option value="high-fat">高脂高热量</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="water" class="form-label">每日饮水量(ml)</label>
+                        <input type="number" id="water" class="form-control" placeholder="如：1500" min="500" max="5000">
+                    </div>
+
+                    <div class="form-group">
+                        <label class="form-label">是否有以下情况</label>
+                        <div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 15px;">
+                            <label class="checkbox-option" style="display: flex; align-items: center;">
+                                <input type="checkbox" name="conditions" value="smoking" style="margin-right: 8px;"> 吸烟
+                            </label>
+                            <label class="checkbox-option" style="display: flex; align-items: center;">
+                                <input type="checkbox" name="conditions" value="alcohol" style="margin-right: 8px;"> 饮酒
+                            </label>
+                            <label class="checkbox-option" style="display: flex; align-items: center;">
+                                <input type="checkbox" name="conditions" value="coffee" style="margin-right: 8px;"> 经常喝咖啡
+                            </label>
+                            <label class="checkbox-option" style="display: flex; align-items: center;">
+                                <input type="checkbox" name="conditions" value="tea" style="margin-right: 8px;"> 经常喝茶
+                            </label>
+                        </div>
+                    </div>
+
+                    <button type="button" class="btn btn-block" style="margin-top: 20px;">保存生活习惯</button>
+                </div>
+            </section>
+
+            <!-- 中医养生建议 -->
+            <section>
+                <h2 class="section-title"><i class="fas fa-leaf"></i>个性化养生建议</h2>
+                <div class="form-card" id="healthSuggestions" style="display: none;">
+                    <div style="padding: 15px; background-color: #f8f5ee; border-radius: 8px; margin-bottom: 20px;">
+                        <h3 style="color: var(--primary-color); margin-bottom: 10px;">体质调养建议</h3>
+                        <p id="constitutionAdvice" style="color: #555; line-height: 1.6;">请先填写您的体质类型以获取个性化建议。</p>
+                    </div>
+
+                    <div style="padding: 15px; background-color: #f8f5ee; border-radius: 8px; margin-bottom: 20px;">
+                        <h3 style="color: var(--primary-color); margin-bottom: 10px;">饮食建议</h3>
+                        <p id="dietAdvice" style="color: #555; line-height: 1.6;">请完善生活习惯信息以获取饮食建议。</p>
+                    </div>
+
+                    <div style="padding: 15px; background-color: #f8f5ee; border-radius: 8px;">
+                        <h3 style="color: var(--primary-color); margin-bottom: 10px;">运动建议</h3>
+                        <p id="exerciseAdvice" style="color: #555; line-height: 1.6;">请完善运动习惯信息以获取运动建议。</p>
+                    </div>
+                </div>
+
+                <div id="suggestionNotice" class="form-card">
+                    <p style="text-align: center; color: #666; padding: 30px 0;">
+                        <i class="fas fa-info-circle" style="color: var(--primary-color); margin-right: 5px;"></i>
+                        系统将根据您的健康数据和生活习惯提供个性化的中医养生建议
+                    </p>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <!-- JavaScript部分 -->
+    <script>
+        // BMI计算和显示逻辑
+        document.getElementById('profileForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            const height = parseFloat(document.getElementById('height').value);
+            const weight = parseFloat(document.getElementById('weight').value);
+            
+            if (height && weight) {
+                // 计算BMI
+                const heightInMeter = height / 100;
+                const bmi = (weight / (heightInMeter * heightInMeter)).toFixed(1);
+                
+                // 显示BMI结果区域
+                document.getElementById('bmiResult').style.display = 'block';
+                document.getElementById('noDataMessage').style.display = 'none';
+                
+                // 设置BMI值
+                document.getElementById('bmiValue').textContent = bmi;
+                
+                // 判断BMI状态
+                let status = '';
+                let rangeWidth = 0;
+                let rangeLeft = 0;
+                
+                if (bmi < 18.5) {
+                    status = '偏瘦';
+                    rangeWidth = (bmi / 18.5) * 25;
+                } else if (bmi < 24) {
+                    status = '正常';
+                    rangeLeft = 25;
+                    rangeWidth = ((bmi - 18.5) / (24 - 18.5)) * 25;
+                } else if (bmi < 28) {
+                    status = '过重';
+                    rangeLeft = 50;
+                    rangeWidth = ((bmi - 24) / (28 - 24)) * 25;
+                } else {
+                    status = '肥胖';
+                    rangeLeft = 75;
+                    rangeWidth = ((Math.min(bmi, 40) - 28) / (40 - 28)) * 25;
+                }
+                
+                document.getElementById('bmiStatus').textContent = status;
+                document.getElementById('bmiRange').style.left = rangeLeft + '%';
+                document.getElementById('bmiRange').style.width = rangeWidth + '%';
+                
+                // 计算建议体重(18.5-24 BMI范围)
+                const minWeight = (18.5 * heightInMeter * heightInMeter).toFixed(1);
+                const maxWeight = (24 * heightInMeter * heightInMeter).toFixed(1);
+                document.getElementById('suggestWeight').textContent = `${minWeight}-${maxWeight}`;
+                
+                // 显示养生建议区域
+                document.getElementById('healthSuggestions').style.display = 'block';
+                document.getElementById('suggestionNotice').style.display = 'none';
+            }
+            
+            // 这里可以添加表单提交逻辑
+            alert('个人信息已保存！');
+        });
+
+        // 根据选择的体质类型显示建议
+        document.getElementById('constitution').addEventListener('change', function() {
+            const constitution = this.value;
+            if (constitution) {
+                const advice = getConstitutionAdvice(constitution);
+                document.getElementById('constitutionAdvice').innerHTML = advice;
+            }
+        });
+
+        // 体质类型建议字典
+        function getConstitutionAdvice(constitution) {
+            const adviceMap = {
+                '平和质': '恭喜您属于平和体质，请继续保持均衡饮食、适度运动和规律作息。<br><br>建议：四季养生茶饮均可适量饮用，避免偏颇。',
+                '气虚质': '气虚体质宜补气健脾，避免过度劳累和剧烈运动。<br><br>建议：可食用山药、大枣、黄芪等补气食材，适当饮用参芪茶。',
+                '阳虚质': '阳虚体质宜温补阳气，注意保暖，少食生冷。<br><br>建议：可食用桂圆、羊肉、生姜等温补食材，饮用姜枣茶。',
+                '阴虚质': '阴虚体质宜滋阴降火，避免辛辣燥热食物，保证充足睡眠。<br><br>建议：可食用银耳、百合、梨等滋阴食材，饮用菊花枸杞茶。',
+                '痰湿质': '痰湿体质宜健脾祛湿，减少油腻甜食摄入，适当运动出汗。<br><br>建议：可食用薏苡仁、赤小豆、冬瓜等利湿食材，饮用五叶祛湿茶。',
+                '湿热质': '湿热体质宜清热利湿，避免熬夜和油腻辛辣食物。<br><br>建议：可食用绿豆、苦瓜、荷叶等清热食材，饮用金银花茶。',
+                '血瘀质': '血瘀体质宜活血化瘀，保持情绪舒畅，适量运动。<br><br>建议：可食用山楂、黑木耳、玫瑰花等活血食材，饮用玫瑰丹参茶。',
+                '气郁质': '气郁体质宜疏肝解郁，保持情绪愉悦，培养兴趣爱好。<br><br>建议：可食用陈皮、佛手、薄荷等理气食材，饮用菊花薄荷茶。',
+                '特禀质': '特禀体质宜调理免疫，避免接触过敏原，增强体质。<br><br>建议：可食用灵芝、红枣、淮山等调理免疫食材，咨询中医师个性化调理。'
+            };
+            
+            return adviceMap[constitution] || '请选择您的体质类型以获取养生建议。';
+        }
+// 修改JavaScript部分，替换现有的"生活习惯保存按钮点击事件"代码
+// 更新为正确的按钮选择器
+document.querySelector('button[type="button"]').addEventListener('click', function() {
+    // 检查必填项是否已填写
+    const sleepTime = document.getElementById('sleepTime').value;
+    const exercise = document.getElementById('exercise').value;
+    const diet = document.getElementById('diet').value;
+    
+    if(!sleepTime || !exercise || !diet) {
+        alert('请至少填写睡眠时间、运动频率和饮食习惯');
+        return;
+    }
+    
+    // 更新养生建议
+    updateHealthAdvice();
+    // 显示保存成功提示
+    alert('生活习惯已保存！');
+});
+
+// 更新养生建议
+function updateHealthAdvice() {
+    const sleepTime = document.getElementById('sleepTime').value;
+    const exercise = document.getElementById('exercise').value;
+    const diet = document.getElementById('diet').value;
+    const water = document.getElementById('water').value;
+    const constitution = document.getElementById('constitution').value;
+    const bmiStatus = document.getElementById('bmiStatus').textContent;
+    
+    // 如果BMI状态不可用(未填写身高体重)，使用默认状态
+    const hasBMI = bmiStatus !== '--';
+    
+    // 生成饮食建议
+    const dietAdvice = generateDietAdvice(constitution, diet, bmiStatus, hasBMI);
+    document.getElementById('dietAdvice').innerHTML = dietAdvice;
+    
+    // 生成运动建议
+    const exerciseAdvice = generateExerciseAdvice(constitution, exercise, bmiStatus, hasBMI);
+    document.getElementById('exerciseAdvice').innerHTML = exerciseAdvice;
+    
+    // 激活建议区域
+    document.getElementById('healthSuggestions').style.display = 'block';
+    document.getElementById('suggestionNotice').style.display = 'none';
+}
+
+// 生成饮食建议
+function generateDietAdvice(constitution, dietType, bmiStatus, hasBMI) {
+    let advice = '<strong>基本原则：</strong>';
+    
+    // 根据体质的基础饮食建议
+    const constitutionDietAdvice = {
+        '平和质': '保持均衡饮食，五谷为养，五果为助，五畜为益，五菜为充。',
+        '气虚质': '多食益气健脾食物，如粳米、山药、红枣等，少量多餐。',
+        '阳虚质': '温补为主，少食生冷，可食羊肉、韭菜、生姜等温阳食物。',
+        '阴虚质': '滋阴润燥，少食辛辣，可食银耳、百合、梨等滋阴食物。',
+        '痰湿质': '健脾祛湿，少食肥甘厚味，宜食薏苡仁、冬瓜、萝卜等利湿食物。',
+        '湿热质': '清热利湿，忌辛辣肥腻，宜食绿豆、苦瓜、芹菜等清热食物。',
+        '血瘀质': '活血化瘀，可用少量红酒、山楂、黑木耳等活血食物。',
+        '气郁质': '疏肝解郁，可饮玫瑰花茶、陈皮茶，少食胀气食物。',
+        '特禀质': '饮食清淡均衡，避免已知过敏原，注意食品卫生。'
+    };
+    
+    advice += constitutionDietAdvice[constitution] || '请先选择您的体质类型。';
+    
+    // 根据饮食习惯补充建议
+    advice += '<br><br><strong>针对您的饮食习惯：</strong>';
+    switch(dietType) {
+        case 'vegetarian':
+            advice += '素食者需注意蛋白质补充，建议增加豆制品、坚果摄入，必要时补充维生素B12。';
+            break;
+        case 'balanced':
+            advice += '荤素均衡的饮食方式很好，注意控制每餐份量，避免暴饮暴食。';
+            break;
+        case 'meat':
+            advice += '荤食为主者应适当增加蔬菜水果摄入，减少红肉比例，增加鱼类等优质蛋白。';
+            break;
+        case 'high-fat':
+            advice += '高脂饮食需调整，减少油炸食品和动物脂肪，增加膳食纤维摄入。';
+            break;
+        default:
+            advice += '请完善饮食习惯信息以获得更精准建议。';
+    }
+    
+    // 根据BMI状态补充建议
+    if (hasBMI) {
+        advice += '<br><br><strong>体重管理：</strong>';
+        switch(bmiStatus) {
+            case '偏瘦':
+                advice += '您的体重偏低，建议适当增加优质蛋白质和健康脂肪摄入，如坚果、鱼、鸡蛋等。';
+                break;
+            case '正常':
+                advice += '您的体重正常，继续保持健康饮食习惯，注意营养均衡。';
+                break;
+            case '过重':
+                advice += '您的体重超标，建议控制总热量摄入，减少精制糖和饱和脂肪的摄入。';
+                break;
+            case '肥胖':
+                advice += '您的BMI达到肥胖标准，建议调整饮食结构，增加蔬菜比例，减少高热量食物，必要时咨询营养师。';
+                break;
+        }
+    }
+    
+    return advice;
+}
+
+// 生成运动建议
+function generateExerciseAdvice(constitution, exerciseFreq, bmiStatus, hasBMI) {
+    let advice = '<strong>基本原则：</strong>';
+    
+    // 根据体质的基础运动建议
+    const constitutionExerciseAdvice = {
+        '平和质': '可选择多种运动形式，保持每周3-5次有氧运动结合力量训练。',
+        '气虚质': '运动宜缓和，如太极拳、八段锦、散步等，避免剧烈运动耗气。',
+        '阳虚质': '适当增加户外运动，选择日光温和时段，如快走、骑自行车等。',
+        '阴虚质': '选择适中运动，如游泳、瑜伽等，避免高温下剧烈运动。',
+        '痰湿质': '增加运动量，宜有氧运动促进排汗，如慢跑、健身操等。',
+        '湿热质': '选择大运动量训练促进排汗，运动后及时补充水分和电解质。',
+        '血瘀质': '坚持有氧运动改善循环，如快走、跳舞等，注意运动前后拉伸。',
+        '气郁质': '群体性运动最佳，如广场舞、羽毛球等，可帮助改善情绪。',
+        '特禀质': '适度运动增强体质，选择室内运动或空气清新时段户外运动。'
+    };
+    
+    advice += constitutionExerciseAdvice[constitution] || '请先选择您的体质类型。';
+    
+    // 根据运动频率补充建议
+    advice += '<br><br><strong>针对您的运动习惯：</strong>';
+    switch(exerciseFreq) {
+        case '0':
+            advice += '您缺乏运动，建议从每天10分钟简单的散步或拉伸开始，逐步增加运动时间和强度。';
+            break;
+        case '1-2':
+            advice += '您的运动频率较低，建议增加到每周3次，每次30分钟以上中等强度运动。';
+            break;
+        case '3-4':
+            advice += '您保持不错的运动频率，可以尝试增加训练强度或尝试新的运动形式。';
+            break;
+        case '>4':
+            advice += '您的运动频率很高，注意给身体恢复时间，避免过度训练导致损伤。';
+            break;
+        default:
+            advice += '请完善运动习惯信息以获得更精准建议。';
+    }
+    
+    // 根据BMI状态补充建议
+    if (hasBMI) {
+        advice += '<br><br><strong>注意事项：</strong>';
+        switch(bmiStatus) {
+            case '偏瘦':
+                advice += '运动时可适当增加力量训练帮助增肌，补充充足的蛋白质和热量。';
+                break;
+            case '正常':
+                advice += '继续保持当前运动习惯，建议每周进行1-2次力量训练保持肌肉量。';
+                break;
+            case '过重':
+                advice += '建议增加运动时间和频率，选择对关节压力较小的运动如游泳、骑自行车。';
+                break;
+            case '肥胖':
+                advice += '应从低强度运动开始，逐步增加强度，可选择水中运动减轻关节负担。';
+                break;
+        }
+    }
+    
+    return advice;
+}
+    </script>
+</body>
+</html>

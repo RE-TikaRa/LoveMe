@@ -1,0 +1,691 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>中医体质测试结果分析</title>
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+        body {
+            font-family: 'PingFang SC', 'Microsoft YaHei', sans-serif;
+            line-height: 1.6;
+            color: #333;
+            background-color: #f8f5ee;
+        }
+        .container {
+            max-width: 1000px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+        header {
+            text-align: center;
+            margin-bottom: 30px;
+            padding-bottom: 20px;
+            border-bottom: 1px solid #eaeaea;
+        }
+        h1 {
+            color: #356859;
+            margin-bottom: 10px;
+        }
+        .result-card {
+            background: white;
+            border-left: 4px solid #e0c9a6;
+            box-shadow: 0 2px 5px rgba(105,90,80,0.1);
+            overflow: hidden;
+            margin-bottom: 30px;
+            animation: fadeIn 0.5s ease;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        .result-header {
+            background: linear-gradient(135deg, #8ba888, #5d9e7f);
+            color: white;
+            padding: 25px;
+            text-align: center;
+        }
+        .result-title {
+            font-size: 24px;
+            margin-bottom: 10px;
+            font-weight: bold;
+        }
+        .result-score {
+            font-size: 16px;
+            margin-bottom: 15px;
+            opacity: 0.9;
+        }
+        .result-type {
+            font-size: 28px;
+            font-weight: bold;
+            margin: 15px 0;
+            padding: 15px 30px;
+            border-radius: 50px;
+            display: inline-block;
+            background-color: rgba(255,255,255,0.2);
+            backdrop-filter: blur(5px);
+        }
+        .result-desc {
+            font-size: 16px;
+            line-height: 1.7;
+            max-width: 700px;
+            margin: 0 auto;
+        }
+        .result-content {
+            padding: 25px;
+        }
+        .section-title {
+            font-size: 20px;
+            color: #2c3e50;
+            margin: 25px 0 15px;
+            padding-bottom: 10px;
+            border-bottom: 2px solid #f0f0f0;
+        }
+        .advice-card {
+            background-color: #f8f8f8;
+            border-left: 4px solid #4CAF50;
+            padding: 20px;
+            margin: 20px 0;
+            border-radius: 0 6px 6px 0;
+        }
+        .advice-title {
+            font-weight: bold;
+            margin-bottom: 10px;
+            color: #4CAF50;
+            font-size: 18px;
+        }
+        .advice-content {
+            line-height: 1.7;
+        }
+        .constitution-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 20px;
+            margin-top: 20px;
+        }
+        .constitution-item {
+            background: white;
+            border-radius: 8px;
+            padding: 20px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+            border-top: 4px solid;
+            transition: transform 0.3s;
+        }
+        .constitution-item:hover {
+            transform: translateY(-5px);
+        }
+        .constitution-item h4 {
+            margin-top: 0;
+            margin-bottom: 10px;
+            color: #333;
+        }
+        .constitution-score {
+            color: #666;
+            margin-bottom: 10px;
+            font-size: 14px;
+        }
+        .constitution-desc {
+            color: #555;
+            line-height: 1.6;
+            font-size: 14px;
+            margin-bottom: 10px;
+        }
+        .note-card {
+            background-color: #f0f7ff;
+            border-left: 4px solid #2196F3;
+            padding: 20px;
+            margin-top: 30px;
+            border-radius: 0 8px 8px 0;
+        }
+        .note-title {
+            font-weight: bold;
+            margin-bottom: 10px;
+            color: #2196F3;
+        }
+        .btn-group {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            margin-top: 30px;
+        }
+        .btn {
+            padding: 10px 20px;
+            border-radius: 6px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.3s;
+            text-align: center;
+            text-decoration: none;
+        }
+        .btn-primary {
+            background-color: #4CAF50;
+            color: white;
+            border: none;
+        }
+        .btn-primary:hover {
+            background-color: #3e9142;
+            transform: translateY(-2px);
+            box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+        }
+        .btn-secondary {
+            background-color: white;
+            color: #4CAF50;
+            border: 1px solid #4CAF50;
+        }
+        .btn-secondary:hover {
+            background-color: #f8f8f8;
+            transform: translateY(-2px);
+            box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+        }
+        .chart-container {
+            margin: 40px 0;
+            padding: 25px;
+            background: white;
+            border-radius: 8px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+        }
+        .chart-title {
+            text-align: center;
+            margin-bottom: 25px;
+            color: #2c3e50;
+            font-weight: bold;
+        }
+        .chart-bar {
+            display: flex;
+            align-items: center;
+            margin-bottom: 15px;
+        }
+        .chart-label {
+            width: 100px;
+            font-weight: bold;
+            color: #333;
+        }
+        .chart-bar-inner {
+            flex-grow: 1;
+            height: 25px;
+            background-color: #eee;
+            position: relative;
+            border-radius: 4px;
+            overflow: hidden;
+        }
+        .chart-bar-fill {
+            height: 100%;
+            transition: width 0.5s cubic-bezier(0.65, 0, 0.35, 1);
+            transform-origin: left;
+        }
+        .chart-score {
+            margin-left: 10px;
+            width: 50px;
+            text-align: right;
+            font-weight: bold;
+            color: #333;
+        }
+        /* 响应式设计 */
+        @media (max-width: 600px) {
+            .container {
+                padding: 15px;
+            }
+            .result-header {
+                padding: 20px 15px;
+            }
+            .result-type {
+                font-size: 22px;
+                padding: 10px 20px;
+            }
+            .constitution-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>中医体质测试结果分析</h1>
+            <p>以下是您的体质测试详细分析报告</p>
+        </header>
+    
+        <div id="result-analysis"></div>
+    </div>
+
+    <script>
+        // 体质颜色映射
+        const constitutionColors = {
+            "平和质": "#4CAF50",
+            "气虚质": "#9C27B0",
+            "阳虚质": "#3F51B5",
+            "阴虚质": "#FF5722",
+            "痰湿质": "#009688",
+            "湿热质": "#FF9800",
+            "血瘀质": "#E91E63",
+            "气郁质": "#795548",
+            "特禀质": "#607D8B"
+        };
+
+        const constitutionTypeMap = {
+            "平和质": "pinghe",
+            "气虚质": "qixu",
+            "阳虚质": "yangxu",
+            "阴虚质": "yinxu",
+            "痰湿质": "tanshi",
+            "湿热质": "shire",
+            "血瘀质": "xueyu",
+            "气郁质": "qiyu",
+            "特禀质": "tebing"
+        };
+    
+        // 获取URL中的结果参数
+        function getResultFromUrl() {
+            const urlParams = new URLSearchParams(window.location.search);
+            const resultParam = urlParams.get('result');
+            if (resultParam) {
+                try {
+                    return JSON.parse(decodeURIComponent(resultParam));
+                } catch (error) {
+                    console.error('解析result参数失败:', error);
+                }
+            }
+
+            const resultIdParam = urlParams.get('resultId');
+            if (resultIdParam !== null) {
+                const index = Number(resultIdParam);
+                if (!Number.isNaN(index)) {
+                    const storedResults = JSON.parse(localStorage.getItem('healthTestResults')) || [];
+                    const sortedResults = storedResults.sort((a, b) => {
+                        const timeA = a.timestamp ? new Date(a.timestamp).getTime() : 0;
+                        const timeB = b.timestamp ? new Date(b.timestamp).getTime() : 0;
+                        return timeB - timeA;
+                    });
+                    if (sortedResults[index]) {
+                        return sortedResults[index];
+                    }
+                }
+            }
+            return null;
+        }
+    
+        // 判断主要体质类型
+        function determineConstitutionType(scores) {
+            // 判断是否符合平和质标准
+            if (scores["平和质"].converted >= 60) {
+                const otherScores = Object.entries(scores)
+                    .filter(([type]) => type !== "平和质")
+                    .map(([, data]) => data.converted);
+            
+                const maxOtherScore = Math.max(...otherScores);
+            
+                if (maxOtherScore < 40) {
+                    return {
+                        primaryType: "平和质",
+                        secondaryTypes: []
+                    };
+                }
+            }
+        
+            // 找出得分≥40的体质类型
+            const eligibleTypes = Object.keys(scores)
+                .filter(type => scores[type].converted >= 40)
+                .sort((a, b) => scores[b].converted - scores[a].converted);
+        
+            // 如果没有≥40分的体质，找出分数最高的体质
+            if (eligibleTypes.length === 0) {
+                const allTypes = Object.keys(scores).sort((a, b) => scores[b].converted - scores[a].converted);
+                return {
+                    primaryType: allTypes[0],
+                    secondaryTypes: []
+                };
+            }
+        
+            // 判断主要体质是否显著高于其他
+            if (eligibleTypes.length > 1 && 
+                scores[eligibleTypes[0]].converted - scores[eligibleTypes[1]].converted >= 15) {
+                return {
+                    primaryType: eligibleTypes[0],
+                    secondaryTypes: []
+                };
+            }
+        
+            // 默认返回主要体质和次要体质
+            return {
+                primaryType: eligibleTypes[0],
+                secondaryTypes: eligibleTypes.slice(1, 3) // 最多显示2种次要体质
+            };
+        }
+    
+// 创建柱状图
+function createBarChart(scores) {
+    // 按分数排序，排除timestamp属性
+    const sortedTypes = Object.keys(scores)
+        .filter(type => type !== "timestamp") // 添加这行代码排除timestamp
+        .sort((a, b) => scores[b].converted - scores[a].converted);
+  
+    const chartHTML = `
+        <div class="chart-container">
+            <h3 class="chart-title">各体质类型得分对比</h3>
+            ${sortedTypes.map(type => {
+                const scoreData = scores[type];
+                const isPrimary = scoreData.converted >= 40;
+                const score = scoreData.converted;
+            
+                return `
+                    <div class="chart-bar">
+                        <div class="chart-label">${type}</div>
+                        <div class="chart-bar-inner">
+                            <div class="chart-bar-fill" 
+                                 data-score="${score}" 
+                                 style="background-color: ${constitutionColors[type]};
+                                 opacity: ${isPrimary ? 0.8 : 0.4}; width: 0%">
+                            </div>
+                        </div>
+                        <div class="chart-score">${score}</div>
+                    </div>
+                `;
+            }).join('')}
+        </div>
+    `;
+  
+    return chartHTML;
+}
+
+    
+        // 获取体质详细描述
+        function getConstitutionDescription(type) {
+            const descriptions = {
+                "平和质": {
+                    desc: "您的体质接近中华中医药学会标准的平和质理想状态，表现为精力充沛、性格开朗、适应能力强，是健康的体质状态。",
+                    advice: "<strong>调理原则:</strong> 保持阴阳平衡<br><br>" +
+                            "✓ 保持现有健康的生活方式<br>" +
+                            "✓ 饮食多样化，避免偏食<br>" +
+                            "✓ 适度运动，如太极拳、散步<br>" +
+                            "✓ 保持规律作息，避免过度劳累<br>" +
+                            "✓ 定期体检，预防疾病",
+                    characteristics: [
+                        "• 精力充沛不易疲劳",
+                        "• 语音洪亮中气足",
+                        "• 睡眠良好记忆佳",
+                        "• 适应力强不易病",
+                        "• 性格开朗情绪稳",
+                        "• 面色红润目光有神"
+                    ]
+                },
+                "气虚质": {
+                    desc: "您的体质倾向于气虚质，主要表现为元气不足、易疲乏、气短、自汗等气虚特征。",
+                    advice: "<strong>调理原则:</strong> 益气健脾<br><br>" +
+                            "✓ 多吃益气健脾食物：山药、红枣、莲子、芡实、粳米<br>" +
+                            "✓ 忌食生冷苦寒食物：冰品、苦瓜、西瓜<br>" +
+                            "✓ 适量温和运动：太极拳、八段锦、散步<br>" +
+                            "✓ 避免剧烈运动和过度劳累<br>" +
+                            "✓ 艾灸足三里、气海等穴位",
+                    characteristics: [
+                        "• 容易疲乏气短",
+                        "• 语音低弱懒言",
+                        "• 活动后汗多",
+                        "• 容易头晕心悸",
+                        "• 抵抗力差易感冒",
+                        "• 食欲一般消化弱"
+                    ]
+                },
+                "阳虚质": {
+                    desc: "您的体质表现为阳虚特征，阳气不足、失于温煦，以致手脚不温、畏寒怕冷等。",
+                    advice: "<strong>调理原则:</strong> 温补阳气<br><br>" +
+                            "✓ 多吃温热食物：生姜、羊肉、桂圆、核桃<br>" +
+                            "✓ 忌食生冷寒凉：冰饮、西瓜、苦瓜<br>" +
+                            "✓ 适当晒太阳，注意保暖<br>" +
+                            "✓ 选择温缓运动：太极拳、快步走<br>" +
+                            "✓ 艾灸肾俞、关元等穴位",
+                    characteristics: [
+                        "• 手脚不温怕冷",
+                        "• 喜温热饮食",
+                        "• 耐夏不耐冬",
+                        "• 精神不振易倦",
+                        "• 易腹泻遇冷加重",
+                        "• 舌淡胖有齿痕"
+                    ]
+                },
+                "阴虚质": {
+                    desc: "您的体质表现为阴虚特征，阴液亏少、失于濡养，导致口燥咽干、手足心热等。",
+                    advice: "<strong>调理原则:</strong> 滋阴清热<br><br>" +
+                            "✓ 多吃滋阴食物：银耳、百合、梨、蜂蜜<br>" +
+                            "✓ 少吃辛辣燥热：辣椒、花椒、羊肉<br>" +
+                            "✓ 避免熬夜伤阴<br>" +
+                            "✓ 选择缓和运动：瑜伽、游泳<br>" +
+                            "✓ 按摩三阴交、太溪穴",
+                    characteristics: [
+                        "• 口燥咽干喜饮",
+                        "• 手足心热多汗",
+                        "• 大便干燥易秘",
+                        "• 耐冬不耐夏",
+                        "• 易失眠多梦",
+                        "• 舌红少津少苔"
+                    ]
+                },
+                "痰湿质": {
+                    desc: "您的体质表现为痰湿特征，痰湿凝聚、黏滞重浊，多见形体肥胖、腹部肥满等。",
+                    advice: "<strong>调理原则:</strong> 化痰祛湿<br><br>" +
+                            "✓ 多吃利湿食物：薏米、红小豆、冬瓜、荷叶<br>" +
+                            "✓ 少吃甜腻肥甘：甜食、肥肉、奶油<br>" +
+                            "✓ 坚持运动锻炼，控制体重<br>" +
+                            "✓ 避免潮湿环境<br>" +
+                            "✓ 艾灸丰隆、中脘穴",
+                    characteristics: [
+                        "• 形体肥胖腹大",
+                        "• 皮肤油腻多汗",
+                        "• 口黏苔腻痰多",
+                        "• 胸闷身重不爽",
+                        "• 眼睑轻度浮肿",
+                        "• 大便黏滞不畅"
+                    ]
+                },
+                "湿热质": {
+                    desc: "您的体质表现为湿热特征，湿热内蕴、排泄不畅，常见面垢油光、口苦苔黄等。",
+                    advice: "<strong>调理原则:</strong> 清热利湿<br><br>" +
+                            "✓ 多吃清热利湿食物：绿豆、苦瓜、黄瓜、芹菜<br>" +
+                            "✓ 忌辛辣燥热：辣椒、煎炸食品<br>" +
+                            "✓ 保持大小便通畅<br>" +
+                            "✓ 选择强度较大运动<br>" +
+                            "✓ 按摩曲池、阴陵泉穴",
+                    characteristics: [
+                        "• 面垢油光易痘",
+                        "• 口苦口干口臭",
+                        "• 大便黏滞小便黄",
+                        "• 男性阴囊潮湿",
+                        "• 女性带下色黄",
+                        "• 舌质红苔黄腻"
+                    ]
+                },
+                "血瘀质": {
+                    desc: "您的体质表现出血瘀特征，气血运行不畅，多见肤色晦黯、色素沉着、容易出现瘀斑等症状。",
+                    advice: "<strong>调理原则:</strong> 活血化瘀<br><br>" +
+                            "✓ 多吃活血食物：山楂、红糖、黑木耳、玫瑰花<br>" +
+                            "✓ 少食寒凉生冷食物<br>" +
+                            "✓ 适量有氧运动促进血液循环<br>" +
+                            "✓ 按摩血海、膈俞等穴位<br>" +
+                            "✓ 保持心情舒畅，避免情绪抑郁",
+                    characteristics: [
+                        "• 皮肤容易出现瘀斑",
+                        "• 面色晦暗或有色斑",
+                        "• 口唇颜色偏暗",
+                        "• 容易有黑眼圈",
+                        "• 身体疼痛症状",
+                        "• 毛细血管扩张明显"
+                    ]
+                },
+                "气郁质": {
+                desc: "您的体质表现为气郁特征，气机郁滞、情志不畅，常见情绪低落、忧郁多疑等。",
+                advice: "<strong>调理原则:</strong> 疏肝解郁<br><br>" +
+                        "✓ 多吃理气食物：玫瑰花、陈皮、茉莉花、柑橘<br>" +
+                        "✓ 少量饮酒助气行<br>" +
+                        "✓ 保持社交活动，培养兴趣爱好<br>" +
+                        "✓ 坚持有氧运动<br>" +
+                        "✓ 按摩太冲、膻中穴",
+                characteristics: [
+                    "• 情绪低落忧郁",
+                    "• 胸胁胀满不舒",
+                    "• 敏感多疑易惊", 
+                    "• 咽部异物感",
+                    "• 喜叹气嗳气",
+                    "• 女性乳房胀痛"
+                ]
+            },
+            "特禀质": {
+                desc: "您的体质表现为特禀特征，先天禀赋异常、反应性增强，多见过敏、打喷嚏等症状。",
+                advice: "<strong>调理原则:</strong> 调理免疫<br><br>" +
+                        "✓ 饮食清淡均衡<br>" +
+                        "✓ 避免接触已知过敏原<br>" +
+                        "✓ 注意环境卫生<br>" +
+                        "✓ 适度锻炼增强体质<br>" +
+                        "✓ 按摩迎香、足三里穴",
+                characteristics: [
+                    "• 易过敏体质",
+                    "• 易患荨麻疹",
+                    "• 常见鼻塞流涕",
+                    "• 皮肤易出现抓痕",
+                    "• 对季节变化敏感",
+                    "• 或有遗传性疾病"
+                ]
+            }
+        };
+      
+        return descriptions[type] || {
+            desc: "",
+            advice: "请咨询专业中医师获取个性化的体质调理建议。",
+            characteristics: []
+        };
+    }
+  
+    // 显示测试结果分析
+    function showResults(scores) {
+        // 判断体质类型
+        const {primaryType, secondaryTypes} = determineConstitutionType(scores);
+        const primaryDesc = getConstitutionDescription(primaryType);
+      
+        // 创建结果卡片
+        const analysisDiv = document.getElementById('result-analysis');
+        analysisDiv.innerHTML = `
+            <div class="result-card">
+                <div class="result-header">
+                    <h1 class="result-title">中医体质测试结果分析</h1>
+                    <p class="result-score">测试时间：${new Date().toLocaleString()}</p>
+                    <div class="result-type" style="color: ${constitutionColors[primaryType]}">
+                        ${primaryType}体质
+                    </div>
+                    <p class="result-desc">${primaryDesc.desc}</p>
+                </div>
+              
+                <div class="result-content">
+                    ${createBarChart(scores)}
+                  
+                    <h3 class="section-title">${primaryType}体质特征</h3>
+                    <ul style="line-height: 1.8; margin-left: 20px;">
+                        ${primaryDesc.characteristics.map(item => `<li>${item}</li>`).join('')}
+                    </ul>
+                  
+                    <div class="advice-card">
+                        <div class="advice-title">${primaryType}体质调理建议</div>
+                        <div class="advice-content">${primaryDesc.advice}</div>
+                    </div>
+                  
+                    ${secondaryTypes.length > 0 ? `
+                        <h3 class="section-title">次要体质表现</h3>
+                        <div class="constitution-grid">
+                            ${secondaryTypes.map(type => {
+                                const desc = getConstitutionDescription(type);
+                                return `
+                                    <div class="constitution-item" style="border-top-color: ${constitutionColors[type]}">
+                                        <h4>${type}</h4>
+                                        <div class="constitution-score">得分: ${scores[type].converted}</div>
+                                        <div class="constitution-desc">${desc.desc}</div>
+                                        <div class="advice-content"><small>${desc.advice.replace(/✓/g, '•')}</small></div>
+                                    </div>
+                                `;
+                            }).join('')}
+                        </div>
+                    ` : ''}
+                  
+                    ${primaryType !== "平和质" && scores["平和质"].converted >= 50 ? `
+                        <div class="note-card">
+                            <div class="note-title">您的平和质得分: ${scores["平和质"].converted}</div>
+                            <p>您的平和质得分较高，显示您具有一定的健康基础。若能改善主要体质的问题，将更接近理想的平和体质状态。</p>
+                        </div>
+                    ` : ''}
+                  
+                    <div class="note-card">
+                        <div class="note-title">注意事项</div>
+                        <p>中医体质辨识仅供参考，如需详细诊断或治疗建议，请咨询专业中医师。体质会随生活习惯、环境等因素变化，建议定期(每6-12个月)重新评估。</p>
+                    </div>
+                  
+<div class="btn-group">
+    <a href="../plan/index.html?type=${encodeURIComponent(constitutionTypeMap[primaryType] || primaryType.replace('质', '').toLowerCase())}" class="btn btn-primary">查看调理规划</a>
+    <a href="../index.html" class="btn btn-secondary">返回首页</a>
+</div>
+
+                </div>
+            </div>
+        `;
+      
+        // 动画显示柱状图
+        setTimeout(() => {
+            document.querySelectorAll('.chart-bar-fill').forEach(bar => {
+                const score = bar.dataset.score;
+                bar.style.width = score + '%';
+            });
+        }, 100);
+    }
+  
+// 页面加载完成后显示结果
+document.addEventListener('DOMContentLoaded', function() {
+    try {
+        const scores = getResultFromUrl();
+        if (scores) {
+            // 保存结果到本地存储，供首页使用
+            saveResultsToLocal(scores);
+            showResults(scores);
+        } else {
+            // 没有传参但检查本地是否有存储的结果
+            const storedResults = JSON.parse(localStorage.getItem('healthTestResults')) || [];
+            if (storedResults.length > 0) {
+                showResults(storedResults[0]);
+            } else {
+                // 既没有参数也没有存储结果
+                showNoResultMessage();
+            }
+        }
+    } catch (error) {
+        console.error('解析结果时出错:', error);
+        showNoResultMessage();
+    }
+});
+
+// 将结果保存到本地存储
+function saveResultsToLocal(resultData) {
+    const results = JSON.parse(localStorage.getItem('healthTestResults')) || [];
+    
+    // 添加时间戳
+    resultData.timestamp = new Date().toLocaleString();
+    
+    // 将最新结果放在数组开头
+    results.unshift(resultData);
+    
+    // 只保留最近的5次测试结果
+    if (results.length > 5) {
+        results.pop();
+    }
+    
+    localStorage.setItem('healthTestResults', JSON.stringify(results));
+}
+
+// 显示无结果提示
+function showNoResultMessage() {
+    document.getElementById('result-analysis').innerHTML = `
+        <div class="note-card">
+            <div class="note-title">提示</div>
+            <p>未获取到有效的测试结果数据，请先完成<a href="../test/" style="color: #4CAF50; font-weight: bold;">中医体质测试</a></p>
+        </div>
+    `;
+}
+
+</script>

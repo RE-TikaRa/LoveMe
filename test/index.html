@@ -1,0 +1,600 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>中医体质测试问卷</title>
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+      
+        body {
+            font-family: 'PingFang SC', 'Microsoft YaHei', sans-serif;
+            line-height: 1.6;
+            color: #333;
+            background-color: #f8f5ee;
+        }
+      
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+      
+        header {
+            text-align: center;
+            margin-bottom: 30px;
+            padding-bottom: 20px;
+            border-bottom: 1px solid #eaeaea;
+        }
+      
+        h1 {
+            color: #356859;
+            margin-bottom: 10px;
+        }
+      
+        .intro {
+            color: #666;
+            margin-bottom: 20px;
+            line-height: 1.7;
+        }
+      
+        .progress-container {
+            width: 100%;
+            background-color: #f0f0f0;
+            border-radius: 5px;
+            margin-bottom: 20px;
+            overflow: hidden;
+        }
+      
+        .progress-bar {
+            height: 10px;
+            background-color: #588c7e;
+            width: 0%;
+            transition: width 0.3s ease;
+        }
+      
+        .question-container {
+            background: white;
+            padding: 25px;
+            margin-bottom: 15px;
+            border-radius: 8px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+            transition: all 0.2s;
+        }
+      
+        .question-container:hover {
+            transform: scale(1.02);
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        }
+      
+        .question-number {
+    display: inline-block;
+    width: 64px;
+    height: 64px;
+    line-height: 64px;
+    text-align: center;
+    background: url("../img/祥云.png") center/contain no-repeat;
+    color: #5e3a20;
+    margin-right: 10px;
+    font-size: 15px;
+    font-weight: bold;
+}
+
+      
+        .question {
+            font-family: "楷体", "KaiTi", "STKaiti", "BiauKai", "Apple LiSung", serif;
+            font-weight: 600;
+            font-size: 18px;
+            line-height: 1.5;
+            color: #333;
+        }
+      
+        .options {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+      
+        .option {
+            display: flex;
+            align-items: center;
+            padding: 12px 15px;
+            border: 1px solid #eaeaea;
+            border-radius: 6px;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+      
+        .option:hover {
+            border-color: #4CAF50;
+            background-color: #f8fffa;
+        }
+      
+        .option input {
+            margin-right: 10px;
+        }
+      
+        .option label {
+            cursor: pointer;
+            flex-grow: 1;
+        }
+      
+        button {
+            background-color: #4CAF50;
+            color: white;
+            padding: 12px 30px;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 16px;
+            font-weight: bold;
+            display: block;
+            margin: 30px auto;
+            transition: all 0.3s;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+        }
+      
+        button:hover {
+            background-color: #3e9142;
+            transform: translateY(-2px);
+            box-shadow: 0 4px 8px rgba(0,0,0,0.15);
+        }
+      
+        button:disabled {
+            background-color: #cccccc;
+            cursor: not-allowed;
+            transform: none;
+            box-shadow: none;
+        }
+      
+        /* 性别选择对话框样式 */
+        #gender-dialog {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0,0,0,0.5);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            z-index: 1000;
+        }
+      
+        #gender-dialog-content {
+            background: white;
+            padding: 30px;
+            border-radius: 10px;
+            max-width: 500px;
+            width: 90%;
+        }
+      
+        #gender-dialog h2 {
+            text-align: center;
+            margin-bottom: 20px;
+        }
+      
+        #gender-dialog p {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+      
+        .btn-group {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+        }
+      
+        #male-btn, #female-btn {
+            padding: 12px 30px;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 16px;
+        }
+      
+        #male-btn {
+            background-color: #2196F3;
+            color: white;
+        }
+      
+        #female-btn {
+            background-color: #E91E63;
+            color: white;
+        }
+      
+        /* 响应式设计 */
+        @media (max-width: 600px) {
+            .container {
+                padding: 15px;
+            }
+          
+            .question {
+                font-size: 16px;
+            }
+          
+            .option {
+                padding: 10px;
+            }
+          
+            .question-number {
+                width: 50px;
+                height: 50px;
+                line-height: 50px;
+                font-size: 14px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>中医体质测试问卷</h1>
+            <p class="intro">根据中华中医药学会发布的《中医体质分类与判定》标准，本问卷将帮助您了解自己的中医体质类型。请根据过去一年的体验和感觉回答以下问题，选择最符合的答案。</p>
+            <div class="progress-container">
+                <div class="progress-bar" id="progress-bar"></div>
+            </div>
+        </header>
+      
+        <div id="questionnaire"></div>
+        <button id="submit-btn" disabled>提交问卷</button>
+    </div>
+
+    <!-- 性别选择对话框 -->
+    <div id="gender-dialog" style="display: none;">
+        <div id="gender-dialog-content">
+            <h2>请选择您的性别</h2>
+            <p>部分问题会根据性别显示不同内容</p>
+            <div class="btn-group">
+                <button id="male-btn">男性</button>
+                <button id="female-btn">女性</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // 问卷数据
+        const questions = [
+            // 1-8 题（平和质）
+            { text: "您精力充沛吗？", constitution: "平和质" },
+            { text: "您容易疲乏吗？", constitution: "平和质", reverse: true },
+            { text: "您说话声音低弱无力吗？", constitution: "平和质", reverse: true },
+            { text: "您感到闷闷不乐、情绪低沉吗？", constitution: "平和质", reverse: true },
+            { text: "您比一般人耐受不了寒冷（冬天的寒冷，夏天的冷空调、电扇等）吗？", constitution: "平和质", reverse: true },
+            { text: "您能适应外界自然和社会环境的变化吗？", constitution: "平和质" },
+            { text: "您容易失眠吗？", constitution: "平和质", reverse: true },
+            { text: "您容易忘事（健忘）吗？", constitution: "平和质", reverse: true },
+
+            // 9-16 题（气虚质）
+            { text: "您容易疲乏吗？", constitution: "气虚质" },
+            { text: "您容易气短（呼吸短促，接不上气）吗？", constitution: "气虚质" },
+            { text: "您容易心慌吗？", constitution: "气虚质" },
+            { text: "您容易头晕或站起时晕眩吗？", constitution: "气虚质" },
+            { text: "您比别人容易感冒吗？", constitution: "气虚质" },
+            { text: "您喜欢安静、懒得说话吗？", constitution: "气虚质" },
+            { text: "您说话声音低弱无力吗？", constitution: "气虚质" },
+            { text: "您活动量稍大就容易出虚汗吗？", constitution: "气虚质" },
+
+            // 17-23 题（阳虚质）
+            { text: "您手脚发凉吗？", constitution: "阳虚质" },
+            { text: "您胃脘部、背部或腰膝部怕冷吗？", constitution: "阳虚质" },
+            { text: "您感到怕冷、衣服比别人穿得多吗？", constitution: "阳虚质" },
+            { text: "您比一般人耐受不了寒冷（冬天的寒冷，夏天的冷空调、电扇等）吗？", constitution: "阳虚质" },
+            { text: "您比别人容易感冒吗？", constitution: "阳虚质" },
+            { text: "您吃（喝）凉的东西会感到不舒服或者怕吃（喝）凉东西吗？", constitution: "阳虚质" },
+            { text: "您受凉或吃（喝）凉的东西后，容易腹泻（拉肚子）吗？", constitution: "阳虚质" },
+
+            // 24-30 题（阴虚质）
+            { text: "您感到手脚心发热吗？", constitution: "阴虚质" },
+            { text: "您感觉身体、脸上发热吗？", constitution: "阴虚质" },
+            { text: "您皮肤或口唇干吗？", constitution: "阴虚质" },
+            { text: "您口唇的颜色比一般人红吗？", constitution: "阴虚质" },
+            { text: "您容易便秘或大便干燥吗？", constitution: "阴虚质" },
+            { text: "您面部两颧潮红或偏红吗？", constitution: "阴虚质" },
+            { text: "您感到眼睛干涩吗？", constitution: "阴虚质" },
+
+            // 31-38 题（痰湿质）
+            { text: "您感到胸闷或腹部胀满吗？", constitution: "痰湿质" },
+            { text: "您感到身体沉重不轻松或不爽快吗？", constitution: "痰湿质" },
+            { text: "您腹部肥满松软吗？", constitution: "痰湿质" },
+            { text: "您有额部油脂分泌多的现象吗？", constitution: "痰湿质" },
+            { text: "您上眼睑比别人肿（上眼睑轻微隆起的现象）吗？", constitution: "痰湿质" },
+            { text: "您嘴里有黏黏的感觉吗？", constitution: "痰湿质" },
+            { text: "您平时痰多，特别是咽喉部总感到有痰堵着吗？", constitution: "痰湿质" },
+            { text: "您舌苔厚腻或有舌苔厚厚的感觉吗？", constitution: "痰湿质" },
+
+            // 39-45 题（湿热质）
+            { text: "您面部或鼻部有油腻感或者油亮发光吗？", constitution: "湿热质" },
+            { text: "您容易生痤疮或疮疖吗？", constitution: "湿热质" },
+            { text: "您感到口苦或嘴里有异味吗？", constitution: "湿热质" },
+            { text: "您大便黏滞不爽、有解不尽的感觉吗？", constitution: "湿热质" },
+            { text: "您小便时尿道有发热感、尿色浓（深）吗？", constitution: "湿热质" },
+            { text: "您带下色黄（白带颜色发黄）吗？（限女性回答）", constitution: "湿热质", forGender: "female" },
+            { text: "您的阴囊部位潮湿吗？（限男性回答）", constitution: "湿热质", forGender: "male" },
+
+            // 46-52 题（血瘀质）
+            { text: "您的皮肤在不知不觉中会出现青紫瘀斑（皮下出血）吗？", constitution: "血瘀质" },
+            { text: "您两颧部有细微红丝吗？", constitution: "血瘀质" },
+            { text: "您身体上有哪里疼痛吗？", constitution: "血瘀质" },
+            { text: "您面色晦暗或容易出现褐斑吗？", constitution: "血瘀质" },
+            { text: "您容易有黑眼圈吗？", constitution: "血瘀质" },
+            { text: "您容易忘事（健忘）吗？", constitution: "血瘀质" },
+            { text: "您口唇颜色偏暗吗？", constitution: "血瘀质" },
+
+            // 53-59 题（气郁质）
+            { text: "您感到闷闷不乐、情绪低沉吗？", constitution: "气郁质" },
+            { text: "您容易精神紧张、焦虑不安吗？", constitution: "气郁质" },
+            { text: "您多愁善感、感情脆弱吗？", constitution: "气郁质" },
+            { text: "您容易感到害怕或受到惊吓吗？", constitution: "气郁质" },
+            { text: "您胁肋部或乳房胀痛吗？", constitution: "气郁质" },
+            { text: "您无缘无故叹气吗？", constitution: "气郁质" },
+            { text: "您咽喉部有异物感，且吐之不出、咽之不下吗？", constitution: "气郁质" },
+
+            // 60-66 题（特禀质）
+            { text: "您没有感冒时也会打喷嚏吗？", constitution: "特禀质" },
+            { text: "您没有感冒时也会鼻塞、流鼻涕吗？", constitution: "特禀质" },
+            { text: "您有因季节变化、温度变化或异味等原因而咳喘的现象吗？", constitution: "特禀质" },
+            { text: "您容易过敏（对药物、食物、气味、花粉或在季节交替、气候变化时）吗？", constitution: "特禀质" },
+            { text: "您的皮肤容易起荨麻疹（风团、风疹块、风疙瘩）吗？", constitution: "特禀质" },
+            { text: "您的皮肤因过敏出现过紫癜（紫红色瘀点、瘀斑）吗？", constitution: "特禀质" },
+            { text: "您的皮肤一抓就红，并出现抓痕吗？", constitution: "特禀质" }
+        ];
+
+        // 显示性别选择对话框
+        function showGenderDialog() {
+            const dialog = document.getElementById('gender-dialog');
+            dialog.style.display = 'flex';
+          
+            document.getElementById('male-btn').addEventListener('click', () => {
+                initQuestionnaire('male');
+                dialog.style.display = 'none';
+            });
+          
+            document.getElementById('female-btn').addEventListener('click', () => {
+                initQuestionnaire('female');
+                dialog.style.display = 'none';
+            });
+        }
+
+        // 初始化问卷问题
+        function initQuestionnaire(gender) {
+            const questionnaire = document.getElementById('questionnaire');
+            questionnaire.innerHTML = '';
+          
+            // 根据性别过滤问题
+            const filteredQuestions = questions.filter(q => !q.forGender || q.forGender === gender);
+          
+            filteredQuestions.forEach((q, index) => {
+                const questionDiv = document.createElement('div');
+                questionDiv.className = 'question-container';
+                questionDiv.dataset.id = index;
+              
+                questionDiv.innerHTML = `
+                    <span class="question-number">${index + 1}</span>
+                    <span class="question">${q.text}</span>
+                    <div class="options"></div>
+                `;
+              
+                const optionsDiv = questionDiv.querySelector('.options');
+              
+                // 选项配置
+                const options = [
+                    {text: "没有(根本不)", score: 1},
+                    {text: "很少(有一点)", score: 2},
+                    {text: "有时(有些)", score: 3},
+                    {text: "经常(相当)", score: 4},
+                    {text: "总是(非常)", score: 5}
+                ];
+              
+                options.forEach((opt, optIndex) => {
+                    const optionDiv = document.createElement('div');
+                    optionDiv.className = 'option';
+                    optionDiv.onclick = function() {
+                        selectOption(this, index, optIndex);
+                    };
+                  
+                    optionDiv.innerHTML = `
+                        <input type="radio" id="q${index}_opt${optIndex}" name="q${index}" value="${opt.score}">
+                        <label for="q${index}_opt${optIndex}">${opt.text}</label>
+                    `;
+                  
+                    optionsDiv.appendChild(optionDiv);
+                });
+              
+                questionnaire.appendChild(questionDiv);
+            });
+          
+            updateProgress();
+        }
+
+        // 选择选项
+        function selectOption(element, qIndex, optIndex) {
+            const radio = element.querySelector('input[type="radio"]');
+            radio.checked = true;
+          
+            // 设置选中样式
+            const container = element.parentNode;
+            container.querySelectorAll('.option').forEach(opt => {
+                opt.classList.remove('selected');
+            });
+            element.classList.add('selected');
+            
+            // 检查是否所有问题都已回答
+            checkAllAnswered();
+        }
+
+        // 检查是否所有问题都已回答
+        function checkAllAnswered() {
+            const allQuestions = document.querySelectorAll('.question-container');
+            const answeredCount = document.querySelectorAll('input[type="radio"]:checked').length;
+            const allAnswered = (allQuestions.length === answeredCount);
+            
+            document.getElementById('submit-btn').disabled = !allAnswered;
+            
+            // 更新进度条
+            updateProgress();
+            
+            return allAnswered;
+        }
+
+        // 更新进度条
+        function updateProgress() {
+            const totalQuestions = document.querySelectorAll('.question-container').length;
+            const answeredQuestions = document.querySelectorAll('input[type="radio"]:checked').length;
+            const percentage = Math.round((answeredQuestions / totalQuestions) * 100);
+            
+            document.getElementById('progress-bar').style.width = percentage + '%';
+        }
+
+        // 计算分数
+        function calculateScores() {
+            const scores = {
+                "平和质": {raw: 0, count: 8, converted: 0},
+                "气虚质": {raw: 0, count: 8, converted: 0},
+                "阳虚质": {raw: 0, count: 7, converted: 0},
+                "阴虚质": {raw: 0, count: 7, converted: 0},
+                "痰湿质": {raw: 0, count: 8, converted: 0},
+                "湿热质": {raw: 0, count: 7, converted: 0},
+                "血瘀质": {raw: 0, count: 7, converted: 0},
+                "气郁质": {raw: 0, count: 7, converted: 0},
+                "特禀质": {raw: 0, count: 7, converted: 0}
+            };
+            
+            // 检查是否所有问题都已回答
+            if (!checkAllAnswered()) {
+                alert("请回答所有问题后再提交！");
+                // 滚动到第一个未回答的问题
+                document.querySelectorAll('.question-container').forEach(container => {
+                    const qIndex = parseInt(container.dataset.id);
+                    if (!document.querySelector(`input[name="q${qIndex}"]:checked`)) {
+                        container.scrollIntoView({
+                            behavior: 'smooth',
+                            block: 'center'
+                        });
+                        return;
+                    }
+                });
+                return null;
+            }
+            
+            // 收集所有问题的回答
+            document.querySelectorAll('input[type="radio"]:checked').forEach(radio => {
+                const name = radio.getAttribute('name');
+                const qIndex = parseInt(name.replace('q', ''));
+                const question = questions[qIndex];
+                let score = parseInt(radio.value);
+                
+                // 处理反向计分问题
+                if (question.reverse) {
+                    score = 6 - score;
+                }
+                
+                // 累加到对应体质分数
+                scores[question.constitution].raw += score;
+            });
+            
+            // 计算转化分
+            for (const type in scores) {
+                const typeData = scores[type];
+                typeData.converted = Math.round(((typeData.raw - typeData.count) / (typeData.count * 4)) * 100);
+            }
+            
+            // 处理平和质特殊情况
+            if (scores["平和质"].converted >= 60) {
+                // 检查其他体质是否都小于40分
+                const otherScores = Object.entries(scores)
+                    .filter(([type]) => type !== "平和质")
+                    .map(([, data]) => data.converted);
+                
+                const maxOtherScore = Math.max(...otherScores);
+                
+                if (maxOtherScore < 40) {
+                    for (const type in scores) {
+                        if (type !== "平和质") {
+                            scores[type].converted = 0;
+                        }
+                    }
+                }
+            }
+            
+            return scores;
+        }
+
+        // 判断主要体质类型
+        function determineConstitutionType(scores) {
+            // 判断是否符合平和质标准
+            if (scores["平和质"].converted >= 60) {
+                const otherScores = Object.entries(scores)
+                    .filter(([type]) => type !== "平和质")
+                    .map(([, data]) => data.converted);
+                
+                const maxOtherScore = Math.max(...otherScores);
+                
+                if (maxOtherScore < 40) {
+                    return {
+                        primaryType: "平和质",
+                        secondaryTypes: []
+                    };
+                }
+            }
+            
+            // 找出得分≥40的体质类型
+            const eligibleTypes = Object.keys(scores)
+                .filter(type => scores[type].converted >= 40)
+                .sort((a, b) => scores[b].converted - scores[a].converted);
+            
+            // 如果没有≥40分的体质，找出分数最高的体质
+            if (eligibleTypes.length === 0) {
+                const allTypes = Object.keys(scores).sort((a, b) => scores[b].converted - scores[a].converted);
+                return {
+                    primaryType: allTypes[0],
+                    secondaryTypes: []
+                };
+            }
+            
+            // 判断主要体质是否显著高于其他
+            if (eligibleTypes.length > 1 && 
+                scores[eligibleTypes[0]].converted - scores[eligibleTypes[1]].converted >= 15) {
+                return {
+                    primaryType: eligibleTypes[0],
+                    secondaryTypes: []
+                };
+            }
+            
+            // 默认返回主要体质和次要体质
+            return {
+                primaryType: eligibleTypes[0],
+                secondaryTypes: eligibleTypes.slice(1, 3) // 最多显示2种次要体质
+            };
+        }
+
+        // 跳转到结果页
+        function goToResultPage(scores) {
+            // 将结果编码为URL参数
+            const resultStr = JSON.stringify(scores);
+            const encodedResult = encodeURIComponent(resultStr);
+            
+            // 跳转到结果页
+            window.location.href = `../result/index.html?result=${encodedResult}`;
+        }
+
+        // 页面加载完成后初始化
+        document.addEventListener('DOMContentLoaded', function() {
+            // 显示性别选择对话框
+            showGenderDialog();
+            
+            // 提交按钮事件
+            document.getElementById('submit-btn').addEventListener('click', function() {
+                const scores = calculateScores();
+                if (scores) {
+                    goToResultPage(scores);
+                }
+            });
+        });
+    </script>
+</body>
+</html>

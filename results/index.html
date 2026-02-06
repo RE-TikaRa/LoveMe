@@ -1,0 +1,540 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>中医体质测试记录</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.3/css/all.min.css">
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+        body {
+            font-family: 'PingFang SC', 'Microsoft YaHei', sans-serif;
+            line-height: 1.6;
+            color: #333;
+            background: linear-gradient(135deg, #f6f9fc 0%, #eef2f5 100%);
+            min-height: 100vh;
+            padding: 20px 0;
+        }
+        
+        /* 整体容器 */
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px 40px;
+        }
+        
+        /* 头部样式 - 优化 */
+        header {
+            text-align: center;
+            margin: 40px 0 50px;
+            padding-bottom: 30px;
+            position: relative;
+        }
+        header:after {
+            content: "";
+            position: absolute;
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 100px;
+            height: 4px;
+            background: linear-gradient(90deg, #4CAF50, #8BC34A);
+            border-radius: 2px;
+        }
+        h1 {
+            color: #2c3e50;
+            margin-bottom: 15px;
+            font-size: 2.8rem;
+            font-weight: 500;
+            letter-spacing: 1px;
+        }
+        header p {
+            color: #7f8c8d;
+            font-size: 1.2rem;
+            margin-top: 10px;
+        }
+        
+        /* 页面内容区域 */
+        .content-wrapper {
+            background-color: white;
+            border-radius: 16px;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.05);
+            padding: 40px;
+            position: relative;
+            overflow: hidden;
+        }
+        .content-wrapper:before {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 10px;
+            background: linear-gradient(90deg, #4CAF50, #8BC34A);
+        }
+        
+        /* 筛选区域 - 优化 */
+        .filter-section {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 40px;
+            padding-bottom: 20px;
+            border-bottom: 1px solid #eee;
+        }
+        .filter-section h2 {
+            color: #2c3e50;
+            font-size: 1.5rem;
+            font-weight: 500;
+            margin: 0;
+        }
+        .total-results {
+            font-size: 14px;
+            color: #7f8c8d;
+            background-color: #f5f7fa;
+            padding: 10px 18px;
+            border-radius: 50px;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.03);
+            display: flex;
+            align-items: center;
+        }
+        .total-results:before {
+            content: "\f073";
+            font-family: "Font Awesome 5 Free";
+            font-weight: 900;
+            margin-right: 8px;
+            color: #4CAF50;
+        }
+        
+        /* 结果网格 - 保持不变 */
+        .result-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(380px, 1fr));
+            gap: 25px;
+        }
+        
+        /* 卡片样式 - 完全保持不变 */
+        .result-card {
+            background: white;
+            border-radius: 12px;
+            box-shadow: 0 8px 30px rgba(0,0,0,0.08);
+            overflow: hidden;
+            transition: all 0.3s ease;
+            position: relative;
+            border: 1px solid rgba(0,0,0,0.05);
+        }
+        .result-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 35px rgba(0,0,0,0.12);
+        }
+        .result-header {
+            position: relative;
+            padding: 25px 25px 20px;
+            text-align: center;
+        }
+        .result-time {
+            position: absolute;
+            top: 15px;
+            left: 15px;
+            font-size: 12px;
+            color: rgba(255,255,255,0.85);
+            padding: 4px 10px;
+            border-radius: 4px;
+            background-color: rgba(0,0,0,0.15);
+        }
+        .result-type {
+            font-size: 22px;
+            font-weight: 600;
+            margin: 10px 0 5px;
+            color: white;
+            text-shadow: 1px 1px 3px rgba(0,0,0,0.2);
+            letter-spacing: 1px;
+        }
+        .result-primary {
+            font-size: 15px;
+            margin-bottom: 8px;
+            color: rgba(255,255,255,0.95);
+        }
+        .result-secondary {
+            font-size: 13px;
+            margin-bottom: 12px;
+            color: rgba(255,255,255,0.85);
+            display: inline-block;
+            padding: 3px 8px;
+            border-radius: 4px;
+            background-color: rgba(255,255,255,0.15);
+        }
+        .result-score {
+            display: inline-block;
+            padding: 6px 15px;
+            border-radius: 4px;
+            font-weight: 600;
+            font-size: 18px;
+            margin: 8px 0;
+            color: white;
+            background-color: rgba(0,0,0,0.15);
+        }
+        .result-body {
+            padding: 25px;
+            background-color: white;
+        }
+        .result-title {
+            font-size: 16px;
+            font-weight: 600;
+            margin-bottom: 15px;
+            color: #2c3e50;
+        }
+        .result-desc {
+            font-size: 14px;
+            color: #555;
+            line-height: 1.6;
+            margin-bottom: 20px;
+        }
+        .btn-view {
+            display: block;
+            width: 100%;
+            padding: 10px 0;
+            text-align: center;
+            background-color: #4CAF50;
+            color: white;
+            border: none;
+            border-radius: 6px;
+            font-weight: 500;
+            text-decoration: none;
+            transition: all 0.3s;
+            font-size: 14px;
+        }
+        .btn-view:hover {
+            background-color: #3e9142;
+            transform: translateY(-2px);
+            box-shadow: 0 4px 10px rgba(76, 175, 80, 0.3);
+        }
+        
+        /* 无结果样式 - 优化 */
+        .no-results {
+            text-align: center;
+            padding: 80px 0;
+            color: #7f8c8d;
+            background-color: #fafafa;
+            border-radius: 12px;
+            margin-top: 20px;
+        }
+        .no-results p {
+            margin-bottom: 30px;
+            font-size: 16px;
+            color: #666;
+        }
+        .btn-start-test {
+            display: inline-block;
+            padding: 14px 28px;
+            background: linear-gradient(135deg, #4CAF50, #66BB6A);
+            color: white;
+            text-decoration: none;
+            border-radius: 6px;
+            font-weight: 500;
+            transition: all 0.3s;
+            box-shadow: 0 4px 15px rgba(76, 175, 80, 0.2);
+            font-size: 16px;
+        }
+        .btn-start-test:hover {
+            background: linear-gradient(135deg, #3e9142, #4CAF50);
+            transform: translateY(-2px);
+            box-shadow: 0 8px 20px rgba(76, 175, 80, 0.3);
+        }
+        
+        /* 页脚样式 */
+        .footer {
+            text-align: center;
+            margin-top: 50px;
+            padding: 20px;
+            color: #7f8c8d;
+            font-size: 14px;
+        }
+        /* 返回按钮样式 - 新增 */
+.back-home-btn {
+    position: absolute;
+    top: 25px;
+    left: 20px;
+    z-index: 10;
+}
+
+.back-home-btn a {
+    display: flex;
+    align-items: center;
+    padding: 8px 15px;
+    background-color: rgba(255,255,255,0.8);
+    border-radius: 20px;
+    color: #356859;
+    text-decoration: none;
+    font-size: 14px;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+    transition: all 0.3s;
+}
+
+.back-home-btn a:hover {
+    background-color: #f8f5ee;
+    transform: translateX(-3px);
+}
+
+.back-home-btn i {
+    margin-right: 5px;
+    font-size: 12px;
+}
+
+@media (max-width: 600px) {
+    .back-home-btn {
+        top: 15px;
+        left: 15px;
+    }
+    .back-home-btn a {
+        padding: 6px 12px;
+        font-size: 13px;
+    }
+}
+
+        /* 不同体质的背景色 - 保持不变 */
+        .constitution-平和质 { background: linear-gradient(135deg, #a5b44b, #6f7c36); }
+        .constitution-气虚质 { background: linear-gradient(135deg, #8e44ad, #6a3093); }
+        .constitution-阳虚质 { background: linear-gradient(135deg, #3498db, #2980b9); }
+        .constitution-阴虚质 { background: linear-gradient(135deg, #e74c3c, #c0392b); }
+        .constitution-痰湿质 { background: linear-gradient(135deg, #1abc9c, #16a085); }
+        .constitution-湿热质 { background: linear-gradient(135deg, #f39c12, #e67e22); }
+        .constitution-血瘀质 { background: linear-gradient(135deg, #e84393, #fd7272); }
+        .constitution-气郁质 { background: linear-gradient(135deg, #9b59b6, #8e44ad); }
+        .constitution-特禀质 { background: linear-gradient(135deg, #7f8c8d, #95a5a6); }
+
+        /* 响应式调整 */
+        @media (max-width: 768px) {
+            .container {
+                padding: 0 15px 30px;
+            }
+            .content-wrapper {
+                padding: 30px 20px;
+            }
+            h1 {
+                font-size: 2.2rem;
+            }
+            header {
+                margin: 30px 0;
+            }
+            .result-grid {
+                grid-template-columns: 1fr;
+            }
+            .filter-section {
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 15px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <!-- 返回按钮 - 新增代码 -->
+<div class="back-home-btn">
+    <a href="../index.html" title="返回首页">
+        <i class="fas fa-chevron-left"></i> 返回首页
+    </a>
+</div>
+
+        <header>
+            <h1>中医体质测试记录</h1>
+            <p>您的历次体质测试结果与健康分析</p>
+        </header>
+      
+        <div class="content-wrapper">
+            <div class="filter-section">
+                <h2><i class="fas fa-list-alt" style="color: #4CAF50; margin-right: 10px;"></i>所有测试结果</h2>
+                <div class="total-results">共计 <span id="result-count">0</span> 次测试记录</div>
+            </div>
+          
+            <div id="results-container">
+                <!-- 结果卡片将在这里动态生成 -->
+            </div>
+        </div>
+        
+        <div class="footer">
+            <p>中医体质辨识系统 © 2023 | 传承中医文化，守护健康生活</p>
+        </div>
+    </div>
+
+    <script>
+        // 体质颜色映射 (与jieguo.html一致)
+        const constitutionColors = {
+            "平和质": "#4CAF50",
+            "气虚质": "#9C27B0",
+            "阳虚质": "#3F51B5",
+            "阴虚质": "#FF5722",
+            "痰湿质": "#009688",
+            "湿热质": "#FF9800",
+            "血瘀质": "#E91E63",
+            "气郁质": "#795548",
+            "特禀质": "#607D8B"
+        };
+      
+        // 判断主要体质类型 (与jieguo.html一致)
+        function determineConstitutionType(scores) {
+            // 判断是否符合平和质标准
+            if (scores["平和质"] && scores["平和质"].converted >= 60) {
+                const otherScores = Object.entries(scores)
+                    .filter(([type]) => type !== "平和质" && type !== "timestamp")
+                    .map(([, data]) => data.converted);
+              
+                const maxOtherScore = otherScores.length > 0 ? Math.max(...otherScores) : 0;
+              
+                if (maxOtherScore < 40) {
+                    return {
+                        primaryType: "平和质",
+                        secondaryTypes: []
+                    };
+                }
+            }
+          
+            // 找出得分≥40的体质类型
+            const eligibleTypes = Object.keys(scores)
+                .filter(type => type !== "timestamp" && scores[type] && scores[type].converted >= 40)
+                .sort((a, b) => scores[b].converted - scores[a].converted);
+          
+            // 如果没有≥40分的体质，找出分数最高的体质
+            if (eligibleTypes.length === 0) {
+                const allTypes = Object.keys(scores)
+                    .filter(type => type !== "timestamp")
+                    .sort((a, b) => scores[b].converted - scores[a].converted);
+                return {
+                    primaryType: allTypes[0],
+                    secondaryTypes: []
+                };
+            }
+          
+            // 判断主要体质是否显著高于其他
+            if (eligibleTypes.length > 1 && 
+                scores[eligibleTypes[0]].converted - scores[eligibleTypes[1]].converted >= 15) {
+                return {
+                    primaryType: eligibleTypes[0],
+                    secondaryTypes: []
+                };
+            }
+          
+            // 默认返回主要体质和次要体质
+            return {
+                primaryType: eligibleTypes[0],
+                secondaryTypes: eligibleTypes.slice(1, 3) // 最多显示2种次要体质
+            };
+        }
+      
+        // 获取体质简要描述
+        function getBriefConstitutionDesc(type) {
+            const descriptions = {
+                "平和质": "健康平衡的理想体质状态",
+                "气虚质": "元气不足，易疲乏气短",
+                "阳虚质": "阳气不足，畏寒怕冷",
+                "阴虚质": "阴液亏少，口燥咽干",
+                "痰湿质": "痰湿凝聚，形体肥胖",
+                "湿热质": "湿热内蕴，面垢油光",
+                "血瘀质": "血行不畅，肤色晦黯",
+                "气郁质": "气机郁滞，忧郁多疑",
+                "特禀质": "先天异常，过敏反应"
+            };
+            return descriptions[type] || "请咨询专业中医师";
+        }
+      
+// 修改后的加载结果函数
+function loadResults() {
+    const resultsContainer = document.getElementById('results-container');
+    const resultCount = document.getElementById('result-count');
+  
+    // 从localStorage获取存储的结果
+    const storedResults = JSON.parse(localStorage.getItem('healthTestResults')) || [];
+    
+    // 对结果按照时间戳降序排序
+    const sortedResults = storedResults.sort((a, b) => {
+        const timeA = a.timestamp ? new Date(a.timestamp).getTime() : 0;
+        const timeB = b.timestamp ? new Date(b.timestamp).getTime() : 0;
+        return timeB - timeA; // 降序排序
+    });
+    
+    // 只计算原始测试次数，不包含可能通过URL传递的结果
+    resultCount.textContent = sortedResults.length;
+  
+    if (sortedResults.length === 0) {
+        resultsContainer.innerHTML = `
+            <div class="no-results">
+                <p><i class="fas fa-info-circle" style="font-size: 24px; margin-bottom: 15px; color: #7f8c8d;"></i></p>
+                <p>您还没有进行过体质测试</p>
+                <a href="../test/index.html" class="btn-start-test"><i class="fas fa-clipboard-list" style="margin-right: 8px;"></i>开始体质测试</a>
+            </div>
+        `;
+        return;
+    }
+  
+    // 生成结果卡片HTML
+    const resultHtml = sortedResults.map((result, index) => {
+        // 确保只处理本地存储的原始结果
+        if (!result || typeof result !== "object") {
+            console.error("无效的测试结果:", result);
+            return "";
+        }
+      
+        // 确保时间戳存在
+        result.timestamp = result.timestamp || new Date().toLocaleString();
+      
+        // 判断体质类型
+        const { primaryType, secondaryTypes } = determineConstitutionType(result);
+      
+        // 生成卡片HTML
+        return `
+            <div class="result-card constitution-${primaryType}">
+                <div class="result-header">
+                    <span class="result-time">${result.timestamp}</span>
+                    <div class="result-type">${primaryType}体质</div>
+                    <div class="result-primary">${getBriefConstitutionDesc(primaryType)}</div>
+                    ${secondaryTypes.length > 0 ? 
+                        `<div class="result-secondary">兼有: ${secondaryTypes.join(", ")}</div>` : ''}
+                    <div class="result-score">主要得分: ${result[primaryType].converted}</div>
+                </div>
+                <div class="result-body">
+                    <div class="result-title">体质分析概要</div>
+                    <div class="result-desc">
+                        ${getBriefConstitutionDesc(primaryType)}${secondaryTypes.length > 0 ? 
+                            `，兼有${secondaryTypes.join("、")}等体质特征。` : '。'}
+                        建议调整生活习惯，改善体质状态。
+                    </div>
+                    <a href="../result/index.html?resultId=${index}" class="btn-view"><i class="fas fa-chart-line" style="margin-right: 8px;"></i>查看详细结果分析</a>
+                </div>
+            </div>
+        `;
+    }).join('');
+  
+    // 将生成的卡片插入到页面中
+    resultsContainer.innerHTML = `<div class="result-grid">${resultHtml}</div>`;
+    animateCards();
+}
+
+        // 页面加载时自动显示结果
+        document.addEventListener('DOMContentLoaded', loadResults);
+
+        // 添加滑动动画效果
+        function animateCards() {
+            const cards = document.querySelectorAll('.result-card');
+            cards.forEach((card, index) => {
+                card.style.opacity = '0';
+                card.style.transform = 'translateY(20px)';
+                card.style.transition = 'all 0.5s ease ' + (index * 0.1) + 's';
+                
+                // 使用setTimeout确保样式应用后再触发动画
+                setTimeout(() => {
+                    card.style.opacity = '1';
+                    card.style.transform = 'translateY(0)';
+                }, 100);
+            });
+        }
+
+        // 确保卡片内容加载完成后再执行动画
+        setTimeout(animateCards, 300);
+    </script>
+</body>
+</html>

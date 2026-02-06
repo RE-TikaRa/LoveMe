@@ -1,0 +1,1349 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>中医体质调理方案 - 7天办公养生计划</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <style>
+        :root {
+            --primary-color: #5d9e7f;
+            --secondary-color: #8ba888;
+            --accent-color: #1d8052ee;
+            --text-color: #333;
+            --light-bg: #f8f5ee;
+            --card-bg: #fff;
+            --pinghe-color: #4CAF50;
+    --qixu-color: #ae60bb;
+    --yangxu-color: #6973ae;
+    --yinxu-color: #ff9c7e;
+    --tanshi-color: #7bbcb5;
+    --shire-color: #fed597;
+    --xueyu-color: #f599b7;
+    --qiyu-color: #d8a998;
+    --tebing-color: #95b7c8;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'SimSun', 'Microsoft YaHei', sans-serif;
+            color: var(--text-color);
+            background-color: var(--light-bg);
+            line-height: 1.6;
+            padding: 20px;
+        }
+        
+        .header {
+            text-align: center;
+            margin-bottom: 30px;
+            padding: 20px;
+            background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+            color: white;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        }
+        
+        .header h1 {
+            font-size: 32px;
+            margin-bottom: 10px;
+        }
+        
+        .header p {
+            font-size: 18px;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        
+        /* 体质选择导航 */
+        .constitution-nav {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 15px;
+            justify-content: center;
+            margin-bottom: 30px;
+        }
+        
+/* 体质选择导航按钮 - 修改后的样式 */
+.constitution-btn {
+    background-color: var(--card-bg);
+    border: 2px solid;
+    border-radius: 30px;
+    padding: 10px 20px;
+    cursor: pointer;
+    transition: all 0.3s;
+    font-weight: bold;
+    box-shadow: 0 3px 10px rgba(0,0,0,0.1);
+}
+
+/* 为每个体质按钮设置特定的边框颜色 */
+.constitution-btn[data-type="pinghe"] {
+    border-color: var(--pinghe-color);
+    color: var(--pinghe-color);
+}
+.constitution-btn[data-type="qixu"] {
+    border-color: var(--qixu-color);
+    color: var(--qixu-color);
+}
+.constitution-btn[data-type="yangxu"] {
+    border-color: var(--yangxu-color);
+    color: var(--yangxu-color);
+}
+.constitution-btn[data-type="yinxu"] {
+    border-color: var(--yinxu-color);
+    color: var(--yinxu-color);
+}
+.constitution-btn[data-type="tanshi"] {
+    border-color: var(--tanshi-color);
+    color: var(--tanshi-color);
+}
+.constitution-btn[data-type="shire"] {
+    border-color: var(--shire-color);
+    color: var(--shire-color);
+}
+.constitution-btn[data-type="xueyu"] {
+    border-color: var(--xueyu-color);
+    color: var(--xueyu-color);
+}
+.constitution-btn[data-type="qiyu"] {
+    border-color: var(--qiyu-color);
+    color: var(--qiyu-color);
+}
+.constitution-btn[data-type="tebing"] {
+    border-color: var(--tebing-color);
+    color: var(--tebing-color);
+}
+
+/* 悬停和激活状态 */
+.constitution-btn:hover,
+.constitution-btn.active {
+    color: white;
+    transform: translateY(-3px);
+}
+
+/* 为每个体质按钮设置特定的激活状态背景色 */
+.constitution-btn[data-type="pinghe"].active {
+    background-color: var(--pinghe-color);
+    border-color: var(--pinghe-color);
+}
+.constitution-btn[data-type="qixu"].active {
+    background-color: var(--qixu-color);
+    border-color: var(--qixu-color);
+}
+.constitution-btn[data-type="yangxu"].active {
+    background-color: var(--yangxu-color);
+    border-color: var(--yangxu-color);
+}
+.constitution-btn[data-type="yinxu"].active {
+    background-color: var(--yinxu-color);
+    border-color: var(--yinxu-color);
+}
+.constitution-btn[data-type="tanshi"].active {
+    background-color: var(--tanshi-color);
+    border-color: var(--tanshi-color);
+}
+.constitution-btn[data-type="shire"].active {
+    background-color: var(--shire-color);
+    border-color: var(--shire-color);
+}
+.constitution-btn[data-type="xueyu"].active {
+    background-color: var(--xueyu-color);
+    border-color: var(--xueyu-color);
+}
+.constitution-btn[data-type="qiyu"].active {
+    background-color: var(--qiyu-color);
+    border-color: var(--qiyu-color);
+}
+.constitution-btn[data-type="tebing"].active {
+    background-color: var(--tebing-color);
+    border-color: var(--tebing-color);
+}
+
+.constitution-btn:hover {
+            background-color: var(--accent-color);
+            color: white;
+            transform: translateY(-3px);
+        }
+        
+        .constitution-btn.active {
+            background-color: var(--primary-color);
+            color: white;
+            border-color: var(--primary-color);
+        }        
+        
+        /* 调理方案部分 */
+        .plan-section {
+            display: none;
+            margin-bottom: 40px;
+            padding: 20px;
+            background-color: var(--card-bg);
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+        }
+        
+        .plan-section.active {
+            display: block;
+            animation: fadeIn 0.5s ease-in-out;
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        .plan-header {
+            background: linear-gradient(to right, var(--primary-color), var(--secondary-color));
+            color: white;
+            padding: 20px;
+            border-radius: 10px 10px 0 0;
+            margin-bottom: 20px;
+        }
+        
+        .plan-title {
+            font-size: 24px;
+            margin-bottom: 5px;
+        }
+        
+        .plan-principle {
+            font-style: italic;
+            margin-bottom: 5px;
+        }
+        
+        .plan-office {
+            display: inline-block;
+            background-color: rgba(255,255,255,0.2);
+            padding: 5px 15px;
+            border-radius: 20px;
+            font-size: 14px;
+        }
+        
+        .plan-days {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 20px;
+        }
+        /* 为每种体质方案设置特定背景色 */
+#pinghe-plan .plan-header {
+    background: linear-gradient(to right, var(--pinghe-color), #63be67);
+}
+
+#qixu-plan .plan-header {
+    background: linear-gradient(to right, var(--qixu-color), #c07acc);
+}
+
+#yangxu-plan .plan-header {
+    background: linear-gradient(to right, var(--yangxu-color), #8490cf);
+}
+
+#yinxu-plan .plan-header {
+    background: linear-gradient(to right, var(--yinxu-color), #ffb095);
+}
+
+#tanshi-plan .plan-header {
+    background: linear-gradient(to right, var(--tanshi-color), #91d0c9);
+}
+
+#shire-plan .plan-header {
+    background: linear-gradient(to right, var(--shire-color), #ffe0ae);
+}
+
+#xueyu-plan .plan-header {
+    background: linear-gradient(to right, var(--xueyu-color), #f9b2cd);
+}
+
+#qiyu-plan .plan-header {
+    background: linear-gradient(to right, var(--qiyu-color), #e0b9a9);
+}
+
+#tebing-plan .plan-header {
+    background: linear-gradient(to right, var(--tebing-color), #a8c7d8);
+}
+
+        
+        .day-card {
+            background-color: white;
+            border-radius: 8px;
+            padding: 20px;
+            box-shadow: 0 3px 10px rgba(0,0,0,0.05);
+            transition: all 0.3s;
+            border-left: 4px solid var(--accent-color);
+        }
+        
+        .day-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        }
+        
+        .day-title {
+            font-size: 20px;
+            color: var(--primary-color);
+            margin-bottom: 15px;
+            padding-bottom: 10px;
+            border-bottom: 1px dashed #ddd;
+        }
+        
+        .day-suggestions {
+            margin-bottom: 15px;
+        }
+        /* 为每种体质的卡片设置左侧边颜色 */
+#pinghe-plan .day-card {
+    border-left: 4px solid var(--pinghe-color);
+}
+
+#qixu-plan .day-card {
+    border-left: 4px solid var(--qixu-color);
+}
+
+#yangxu-plan .day-card {
+    border-left: 4px solid var(--yangxu-color);
+}
+
+#yinxu-plan .day-card {
+    border-left: 4px solid var(--yinxu-color);
+}
+
+#tanshi-plan .day-card {
+    border-left: 4px solid var(--tanshi-color);
+}
+
+#shire-plan .day-card {
+    border-left: 4px solid var(--shire-color);
+}
+
+#xueyu-plan .day-card {
+    border-left: 4px solid var(--xueyu-color);
+}
+
+#qiyu-plan .day-card {
+    border-left: 4px solid var(--qiyu-color);
+}
+
+#tebing-plan .day-card {
+    border-left: 4px solid var(--tebing-color);
+}
+
+        
+        .suggestion-item {
+            margin-bottom: 10px;
+            font-size: 15px;
+            line-height: 1.5;
+            padding-left: 20px;
+            position: relative;
+        }
+        
+        .suggestion-item:before {
+            content: "•";
+            color: var(--accent-color);
+            position: absolute;
+            left: 0;
+            font-size: 20px;
+            line-height: 1;
+        }
+        
+        .day-principle {
+            font-size: 14px;
+            color: var(--primary-color);
+            background-color: rgba(139, 69, 19, 0.1);
+            padding: 8px 15px;
+            border-radius: 20px;
+            display: inline-block;
+            margin-top: 10px;
+            font-weight: bold;
+        }
+        /* 返回按钮样式 - 新增 */
+.back-home-btn {
+    position: absolute;
+    top: 25px;
+    left: 20px;
+    z-index: 10;
+}
+
+.back-home-btn a {
+    display: flex;
+    align-items: center;
+    padding: 8px 15px;
+    background-color: rgba(255,255,255,0.8);
+    border-radius: 20px;
+    color: #356859;
+    text-decoration: none;
+    font-size: 14px;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+    transition: all 0.3s;
+}
+
+.back-home-btn a:hover {
+    background-color: #f8f5ee;
+    transform: translateX(-3px);
+}
+
+.back-home-btn i {
+    margin-right: 5px;
+    font-size: 12px;
+}
+
+@media (max-width: 600px) {
+    .back-home-btn {
+        top: 15px;
+        left: 15px;
+    }
+    .back-home-btn a {
+        padding: 6px 12px;
+        font-size: 13px;
+    }
+}
+
+        
+        /* 响应式设计 */
+        @media (max-width: 768px) {
+            .plan-days {
+                grid-template-columns: 1fr;
+            }
+            
+            .header h1 {
+                font-size: 24px;
+            }
+            
+            .header p {
+                font-size: 16px;
+            }
+        }
+        
+        /* 打印样式 */
+        @media print {
+            body {
+                background-color: white;
+                color: black;
+                font-size: 12px;
+            }
+            
+            .constitution-nav, .header {
+                display: none;
+            }
+            
+            .plan-section {
+                display: block !important;
+                page-break-after: always;
+                box-shadow: none;
+            }
+            
+            .day-card {
+                page-break-inside: avoid;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <!-- 返回按钮 - 新增代码 -->
+<div class="back-home-btn">
+    <a href="../index.html" title="返回首页">
+        <i class="fas fa-chevron-left"></i> 返回首页
+    </a>
+</div>
+
+        <!-- 页眉 -->
+        <header class="header">
+            <h1><i class="fas fa-leaf"></i> 中医体质调理方案</h1>
+            <p>根据九种体质类型定制7天办公养生计划，轻松调理，改善体质</p>
+        </header>
+        
+        <!-- 体质选择导航 -->
+        <div class="constitution-nav">
+            <button class="constitution-btn active" data-type="pinghe">平和质</button>
+            <button class="constitution-btn" data-type="qixu">气虚质</button>
+            <button class="constitution-btn" data-type="yangxu">阳虚质</button>
+            <button class="constitution-btn" data-type="yinxu">阴虚质</button>
+            <button class="constitution-btn" data-type="tanshi">痰湿质</button>
+            <button class="constitution-btn" data-type="shire">湿热质</button>
+            <button class="constitution-btn" data-type="xueyu">血瘀质</button>
+            <button class="constitution-btn" data-type="qiyu">气郁质</button>
+            <button class="constitution-btn" data-type="tebing">特禀质</button>
+        </div>
+        
+        <!-- 平和质调理方案 -->
+        <section class="plan-section active" id="pinghe-plan">
+            <div class="plan-header">
+                <h2 class="plan-title">平和质7天调理方案</h2>
+                <p class="plan-principle">核心原则：巩固阴阳平衡，预防体质偏颇</p>
+                <span class="plan-office">办公室适配：零器械依赖，短时高效完成</span>
+            </div>
+            <div class="plan-days">
+                <div class="day-card">
+                    <h3 class="day-title">DAY1</h3>
+                    <div class="day-suggestions">
+                        <p class="suggestion-item">工间运动：每小时起身做「颈椎米字操」2分钟（上下左右缓慢点头）</p>
+                        <p class="suggestion-item">饮食调理：午餐加蒸山药3块（脾为后天之本）</p>
+                        <p class="suggestion-item">情绪管理：午休听15分钟《紫竹调》（五音养心）</p>
+                    </div>
+                    <span class="day-principle">中医原理：通经络、健脾胃、宁心神</span>
+                </div>
+                
+                <div class="day-card">
+                    <h3 class="day-title">DAY2</h3>
+                    <div class="day-suggestions">
+                        <p class="suggestion-item">茶饮养生：全天交替饮用绿茶（上午）和蜂蜜柠檬水（下午）</p>
+                        <p class="suggestion-item">穴位保健：开会时隐蔽按压合谷穴（防感冒）</p>
+                        <p class="suggestion-item">环境优化：工位摆放白掌绿植（净化空气+舒缓视觉）</p>
+                    </div>
+                    <span class="day-principle">中医原理：平衡寒热、扶正固表</span>
+                </div>
+                
+                <div class="day-card">
+                    <h3 class="day-title">DAY3</h3>
+                    <div class="day-suggestions">
+                        <p class="suggestion-item">动态办公：站立接打电话（每次≥3分钟）</p>
+                        <p class="suggestion-item">食养加餐：下午茶吃5颗蒸红枣（补血不滋腻）</p>
+                        <p class="suggestion-item">护眼技巧：屏幕调至护眼模式，每小时远眺6米外绿植20秒</p>
+                    </div>
+                    <span class="day-principle">中医原理：防久坐伤脾、养肝血</span>
+                </div>
+                
+                <div class="day-card">
+                    <h3 class="day-title">DAY4</h3>
+                    <div class="day-suggestions">
+                        <p class="suggestion-item">经络疏通：午休散步时拍打胆经（大腿外侧中线）</p>
+                        <p class="suggestion-item">呼吸训练：文件整理间隙练习腹式呼吸（吸4秒/呼6秒）</p>
+                        <p class="suggestion-item">睡眠强化：22:00前用薰衣草精油扩香助眠</p>
+                    </div>
+                    <span class="day-principle">中医原理：促气血循环、安神定志</span>
+                </div>
+                
+                <div class="day-card">
+                    <h3 class="day-title">DAY5</h3>
+                    <div class="day-suggestions">
+                        <p class="suggestion-item">饮食平衡：午餐主食用糙米替换精白米饭（保留胚芽补气）</p>
+                        <p class="suggestion-item">微运动：用A4纸卷成筒状滚动按摩小腿肚（防久坐水肿）</p>
+                        <p class="suggestion-item">情绪释放：下班前写"成功日记"记录3件当日成就</p>
+                    </div>
+                    <span class="day-principle">中医原理：健脾胃、通三焦、疏肝气</span>
+                </div>
+                
+                <div class="day-card">
+                    <h3 class="day-title">DAY6</h3>
+                    <div class="day-suggestions">
+                        <p class="suggestion-item">茶饮升级：玫瑰花3朵+陈皮1g泡水（防气机郁滞）</p>
+                        <p class="suggestion-item">工位拉伸：双手交叉反掌上举贴墙（拉伸膀胱经）</p>
+                        <p class="suggestion-item">足部保养：穿镂空鞋踩按摩石（开会时暗中刺激涌泉穴）</p>
+                    </div>
+                    <span class="day-principle">中医原理：行气解郁、引火归元</span>
+                </div>
+                
+                <div class="day-card">
+                    <h3 class="day-title">DAY7</h3>
+                    <div class="day-suggestions">
+                        <p class="suggestion-item">综合巩固：全天饮水量=体重kg×30ml（小口慢饮）</p>
+                        <p class="suggestion-item">动态平衡：上下楼梯用"两步一阶"模式（锻炼臀腿）</p>
+                        <p class="suggestion-item">预防调理：睡前用砭石梳从前额梳至后发际100次</p>
+                    </div>
+                    <span class="day-principle">中医原理：滋阴润燥、强卫表之气</span>
+                </div>
+            </div>
+        </section>
+        
+        <!-- 气虚质调理方案 -->
+        <section class="plan-section" id="qixu-plan">
+            <div class="plan-header">
+                <h2 class="plan-title">气虚质7天调理方案</h2>
+                <p class="plan-principle">核心原则：开源（补气）节流（减少耗气）</p>
+                <span class="plan-office">办公室适配：无需复杂准备，碎片时间完成</span>
+            </div>
+            <div class="plan-days">
+                <div class="day-card">
+                    <h3 class="day-title">DAY1</h3>
+                    <div class="day-suggestions">
+                        <p class="suggestion-item">晨起补气：空腹含服西洋参片1片（舌下吸收）</p>
+                        <p class="suggestion-item">工位防护：空调出风口挂棉纱巾（防冷风直吹）</p>
+                        <p class="suggestion-item">饮食补益：午餐牛肉炖土豆（焖烧杯携带）</p>
+                        <p class="suggestion-item">省力办公：用语音输入替代30%打字量</p>
+                    </div>
+                    <span class="day-principle">中医原理：培补元气，减少气耗</span>
+                </div>
+                
+                <!-- 其他6天的卡片，结构相同 -->
+                <div class="day-card">
+                    <h3 class="day-title">DAY2</h3>
+                    <div class="day-suggestions">
+                        <p class="suggestion-item">茶饮升级：黄芪5片+五指毛桃10g焖泡代水</p>
+                        <p class="suggestion-item">微运动：文件归档时踮脚尖走路（刺激脾经）</p>
+                        <p class="suggestion-item">穴位刺激：开会时按压气海穴（脐下1.5寸）</p>
+                        <p class="suggestion-item">情绪节能：回复邮件前默数3秒降语速</p>
+                    </div>
+                    <span class="day-principle">中医原理：健脾升阳，固摄气机</span>
+                </div>
+                
+                <div class="day-card">
+                    <h3 class="day-title">DAY3</h3>
+                    <div class="day-suggestions">
+                        <p class="suggestion-item">工间养生：练习八段锦「双手托天理三焦」3遍</p>
+                        <p class="suggestion-item">食疗加餐：下午茶即食山药粉+红糖1勺</p>
+                        <p class="suggestion-item">呼吸优化：写报告时腹式呼吸（吸3秒/呼6秒）</p>
+                        <p class="suggestion-item">耗气禁忌：18:00后不参加脑力会议</p>
+                    </div>
+                    <span class="day-principle">中医原理：升发清气，减少气陷</span>
+                </div>
+                
+                <div class="day-card">
+                    <h3 class="day-title">DAY4</h3>
+                    <div class="day-suggestions">
+                        <p class="suggestion-item">经络保养：午休用经络梳从膻中穴向两侧梳肋30次</p>
+                        <p class="suggestion-item">环境补气：工位悬挂香囊（黄芪+苍术+苏叶）</p>
+                        <p class="suggestion-item">高效补眠：午休戴加热眼罩闭目养神20分钟</p>
+                        <p class="suggestion-item">防寒护气：穿高腰护腹裤防丹田受凉</p>
+                    </div>
+                    <span class="day-principle">中医原理：疏肝理气，卫外固表</span>
+                </div>
+                
+                <div class="day-card">
+                    <h3 class="day-title">DAY5</h3>
+                    <div class="day-suggestions">
+                        <p class="suggestion-item">药膳强化：早餐小米粥加炒白扁豆15g（健脾）</p>
+                        <p class="suggestion-item">动态调理：接电话时靠墙静蹲（膝盖≤90°）</p>
+                        <p class="suggestion-item">耗能管理：复杂任务分解为25分钟/段（番茄钟）</p>
+                        <p class="suggestion-item">补气终局：下班前搓热双手捂关元穴3分钟</p>
+                    </div>
+                    <span class="day-principle">中医原理：后天养先天，储能增效</span>
+                </div>
+                
+                <div class="day-card">
+                    <h3 class="day-title">DAY6</h3>
+                    <div class="day-suggestions">
+                        <p class="suggestion-item">茶饮调整：党参5g+麦冬3g防补气过燥</p>
+                        <p class="suggestion-item">微汗排浊：午间快走10分钟至后背微热</p>
+                        <p class="suggestion-item">耗气预警：电脑贴便签提醒"说话降1档音量"</p>
+                        <p class="suggestion-item">气血双补：下午茶吃5颗蒸桂圆（去壳）</p>
+                    </div>
+                    <span class="day-principle">中医原理：气阴双补，适度运化</span>
+                </div>
+                
+                <div class="day-card">
+                    <h3 class="day-title">DAY7</h3>
+                    <div class="day-suggestions">
+                        <p class="suggestion-item">固本收尾：晨练六字诀「呼」字功5分钟</p>
+                        <p class="suggestion-item">防气下陷：久坐时用托腹带轻微承托小腹</p>
+                        <p class="suggestion-item">终极节能：20:00后手机调灰阶模式减少脑耗</p>
+                        <p class="suggestion-item">蓄能准备：睡前用粗盐包热敷足三里10分钟</p>
+                    </div>
+                    <span class="day-principle">中医原理：培土生金，敛气归元</span>
+                </div>
+            </div>
+        </section>
+<!-- 气虚质调理方案 -->
+<section class="plan-section" id="qixu-plan">
+    <div class="plan-header">
+        <h2 class="plan-title">气虚质7天调理方案</h2>
+        <p class="plan-principle">核心原则：开源（补气）节流（减少耗气）</p>
+        <span class="plan-office">办公室适配：无需复杂准备，碎片时间完成</span>
+    </div>
+    <div class="plan-days">
+        <div class="day-card">
+            <h3 class="day-title">DAY1</h3>
+            <div class="day-suggestions">
+                <p class="suggestion-item">晨起补气：空腹含服西洋参片1片（舌下吸收）</p>
+                <p class="suggestion-item">工位防护：空调出风口挂棉纱巾（防冷风直吹）</p>
+                <p class="suggestion-item">饮食补益：午餐牛肉炖土豆（焖烧杯携带）</p>
+                <p class="suggestion-item">省力办公：用语音输入替代30%打字量</p>
+            </div>
+            <span class="day-principle">中医原理：培补元气，减少气耗</span>
+        </div>
+        
+        <div class="day-card">
+            <h3 class="day-title">DAY2</h3>
+            <div class="day-suggestions">
+                <p class="suggestion-item">茶饮升级：黄芪5片+五指毛桃10g焖泡代水</p>
+                <p class="suggestion-item">微运动：文件归档时踮脚尖走路（刺激脾经）</p>
+                <p class="suggestion-item">穴位刺激：开会时按压气海穴（脐下1.5寸）</p>
+                <p class="suggestion-item">情绪节能：回复邮件前默数3秒降语速</p>
+            </div>
+            <span class="day-principle">中医原理：健脾升阳，固摄气机</span>
+        </div>
+        
+        <div class="day-card">
+            <h3 class="day-title">DAY3</h3>
+            <div class="day-suggestions">
+                <p class="suggestion-item">工间养生：练习八段锦「双手托天理三焦」3遍</p>
+                <p class="suggestion-item">食疗加餐：下午茶即食山药粉+红糖1勺</p>
+                <p class="suggestion-item">呼吸优化：写报告时腹式呼吸（吸3秒/呼6秒）</p>
+                <p class="suggestion-item">耗气禁忌：18:00后不参加脑力会议</p>
+            </div>
+            <span class="day-principle">中医原理：升发清气，减少气陷</span>
+        </div>
+        
+        <div class="day-card">
+            <h3 class="day-title">DAY4</h3>
+            <div class="day-suggestions">
+                <p class="suggestion-item">经络保养：午休用经络梳从膻中穴向两侧梳肋30次</p>
+                <p class="suggestion-item">环境补气：工位悬挂香囊（黄芪+苍术+苏叶）</p>
+                <p class="suggestion-item">高效补眠：午休戴加热眼罩闭目养神20分钟</p>
+                <p class="suggestion-item">防寒护气：穿高腰护腹裤防丹田受凉</p>
+            </div>
+            <span class="day-principle">中医原理：疏肝理气，卫外固表</span>
+        </div>
+        
+        <div class="day-card">
+            <h3 class="day-title">DAY5</h3>
+            <div class="day-suggestions">
+                <p class="suggestion-item">药膳强化：早餐小米粥加炒白扁豆15g（健脾）</p>
+                <p class="suggestion-item">动态调理：接电话时靠墙静蹲（膝盖≤90°）</p>
+                <p class="suggestion-item">耗能管理：复杂任务分解为25分钟/段（番茄钟）</p>
+                <p class="suggestion-item">补气终局：下班前搓热双手捂关元穴3分钟</p>
+            </div>
+            <span class="day-principle">中医原理：后天养先天，储能增效</span>
+        </div>
+        
+        <div class="day-card">
+            <h3 class="day-title">DAY6</h3>
+            <div class="day-suggestions">
+                <p class="suggestion-item">茶饮调整：党参5g+麦冬3g防补气过燥</p>
+                <p class="suggestion-item">微汗排浊：午间快走10分钟至后背微热</p>
+                <p class="suggestion-item">耗气预警：电脑贴便签提醒"说话降1档音量"</p>
+                <p class="suggestion-item">气血双补：下午茶吃5颗蒸桂圆（去壳）</p>
+            </div>
+            <span class="day-principle">中医原理：气阴双补，适度运化</span>
+        </div>
+        
+        <div class="day-card">
+            <h3 class="day-title">DAY7</h3>
+            <div class="day-suggestions">
+                <p class="suggestion-item">固本收尾：晨练六字诀「呼」字功5分钟</p>
+                <p class="suggestion-item">防气下陷：久坐时用托腹带轻微承托小腹</p>
+                <p class="suggestion-item">终极节能：20:00后手机调灰阶模式减少脑耗</p>
+                <p class="suggestion-item">蓄能准备：睡前用粗盐包热敷足三里10分钟</p>
+            </div>
+            <span class="day-principle">中医原理：培土生金，敛气归元</span>
+        </div>
+    </div>
+</section>
+
+<!-- 阳虚质调理方案 -->
+<section class="plan-section" id="yangxu-plan">
+    <div class="plan-header">
+        <h2 class="plan-title">阳虚质7天调理方案</h2>
+        <p class="plan-principle">核心原则：驱寒补阳，激活命门之火</p>
+        <span class="plan-office">办公室适配：无需复杂器械，低成本易执行</span>
+    </div>
+    <div class="plan-days">
+        <div class="day-card">
+            <h3 class="day-title">DAY1</h3>
+            <div class="day-suggestions">
+                <p class="suggestion-item">晨起驱寒：红糖姜枣茶（生姜3片+红枣2颗煮水）</p>
+                <p class="suggestion-item">工位保暖：石墨烯发热护腰贴于命门穴（后腰正中）</p>
+                <p class="suggestion-item">阳光补阳：午休晒后背15分钟（重点晒大椎穴）</p>
+            </div>
+            <span class="day-principle">中医原理：温中散寒，补益督脉</span>
+        </div>
+        
+        <div class="day-card">
+            <h3 class="day-title">DAY2</h3>
+            <div class="day-suggestions">
+                <p class="suggestion-item">温阳午餐：当归羊肉汤（焖烧杯保温携带）</p>
+                <p class="suggestion-item">下肢保暖：USB暖脚垫+及踝羊毛袜</p>
+                <p class="suggestion-item">升阳运动：接电话时原地高抬腿30秒/组×3</p>
+            </div>
+            <span class="day-principle">中医原理：补先天肾阳，通足三阴经</span>
+        </div>
+        
+        <div class="day-card">
+            <h3 class="day-title">DAY3</h3>
+            <div class="day-suggestions">
+                <p class="suggestion-item">穴位刺激：开会时用笔帽按压至阳穴（两肩胛骨下角连线中点）</p>
+                <p class="suggestion-item">香料补阳：下午茶吃5颗盐焗腰果（温肾）</p>
+                <p class="suggestion-item">环境升温：工位绿植换迷迭香（散发温性香气）</p>
+            </div>
+            <span class="day-principle">中医原理：振奋阳气，暖肾纳气</span>
+        </div>
+        
+        <div class="day-card">
+            <h3 class="day-title">DAY4</h3>
+            <div class="day-suggestions">
+                <p class="suggestion-item">动态升阳：站立办公时踮脚后跟50次/小时</p>
+                <p class="suggestion-item">经络疏通：午休用砭石刮痧板刮拭手臂外侧（三焦经）</p>
+                <p class="suggestion-item">防寒强化：穿高领毛衣护住大椎穴</p>
+            </div>
+            <span class="day-principle">中医原理：激发三焦阳气，阻断寒邪入侵</span>
+        </div>
+        
+        <div class="day-card">
+            <h3 class="day-title">DAY5</h3>
+            <div class="day-suggestions">
+                <p class="suggestion-item">温阳茶饮：肉桂苹果茶（肉桂粉1g+苹果片煮水）</p>
+                <p class="suggestion-item">微汗排寒：上下楼梯时两步一阶（臀腿发力）</p>
+                <p class="suggestion-item">睡眠蓄能：睡前艾草足浴包泡脚（水温42℃）</p>
+            </div>
+            <span class="day-principle">中医原理：引火归元，透发陈寒</span>
+        </div>
+        
+        <div class="day-card">
+            <h3 class="day-title">DAY6</h3>
+            <div class="day-suggestions">
+                <p class="suggestion-item">药膳升级：早餐黑芝麻糊+韭菜籽粉2g（冲服）</p>
+                <p class="suggestion-item">工位功法：双手搓热后捂双肾区（每2小时1次）</p>
+                <p class="suggestion-item">避寒技巧：用保温杯装热水暖手心劳宫穴</p>
+            </div>
+            <span class="day-principle">中医原理：补命门真火，固守阳气</span>
+        </div>
+        
+        <div class="day-card">
+            <h3 class="day-title">DAY7</h3>
+            <div class="day-suggestions">
+                <p class="suggestion-item">综合巩固：晨练八段锦「两手攀足固肾腰」5遍</p>
+                <p class="suggestion-item">饮食收尾：午餐必加黑胡椒炖蛋（散寒）</p>
+                <p class="suggestion-item">环境闭环：下班前喝热可可（70%黑巧提升体温）</p>
+            </div>
+            <span class="day-principle">中医原理：强腰固肾，持续温煦</span>
+        </div>
+    </div>
+</section>
+<!-- 阴虚质调理方案 -->
+<section class="plan-section" id="yinxu-plan">
+    <div class="plan-header">
+        <h2 class="plan-title">阴虚质7天调理方案</h2>
+        <p class="plan-principle">核心原则：滋养阴液，抑制虚火</p>
+        <span class="plan-office">办公室适配：低成本、低耗时、隐形养生</span>
+    </div>
+    <div class="plan-days">
+        <div class="day-card">
+            <h3 class="day-title">DAY1</h3>
+            <div class="day-suggestions">
+                <p class="suggestion-item">晨起润燥：蜂蜜水200ml（温水冲泡）</p>
+                <p class="suggestion-item">环境保湿：工位放置迷你加湿器（湿度≥60%）</p>
+                <p class="suggestion-item">滋阴茶饮：石斛3g+麦冬5g焖泡代水</p>
+            </div>
+            <span class="day-principle">中医原理：直接补充津液，修复黏膜</span>
+        </div>
+        
+        <div class="day-card">
+            <h3 class="day-title">DAY2</h3>
+            <div class="day-suggestions">
+                <p class="suggestion-item">动态滋阴：工间做"呬"字诀呼吸（六字诀泄肺火）</p>
+                <p class="suggestion-item">食养加餐：下午茶吃鲜百合蒸雪梨（焖烧杯制作）</p>
+                <p class="suggestion-item">护眼润目：眼周涂抹珍珠明目液（防屏幕耗阴）</p>
+            </div>
+            <span class="day-principle">中医原理：清肺润燥，滋水明目</span>
+        </div>
+        
+        <div class="day-card">
+            <h3 class="day-title">DAY3</h3>
+            <div class="day-suggestions">
+                <p class="suggestion-item">穴位刺激：开会时按压三阴交（内踝尖上3寸）</p>
+                <p class="suggestion-item">防燥升级：屏幕贴防蓝光膜+每小时眨眼训练20次</p>
+                <p class="suggestion-item">滋阴晚餐：银耳莲子羹（办公室电炖杯预约）</p>
+            </div>
+            <span class="day-principle">中医原理：滋肝肾之阴，减少电子灼津</span>
+        </div>
+        
+        <div class="day-card">
+            <h3 class="day-title">DAY4</h3>
+            <div class="day-suggestions">
+                <p class="suggestion-item">经络疏通：午休用牛角梳刮手臂内侧（心包经）</p>
+                <p class="suggestion-item">情绪降火：电脑屏保设水墨动画（平息肝阳）</p>
+                <p class="suggestion-item">夜间修复：睡前厚涂沙棘油护唇（防阴液外泄）</p>
+            </div>
+            <span class="day-principle">中医原理：引火下行，安神守阴</span>
+        </div>
+        
+        <div class="day-card">
+            <h3 class="day-title">DAY5</h3>
+            <div class="day-suggestions">
+                <p class="suggestion-item">茶饮调整：桑葚5g+枸杞10粒泡水（滋肾阴）</p>
+                <p class="suggestion-item">微运动：文件整理时做脚趾抓地练习（刺激涌泉穴）</p>
+                <p class="suggestion-item">避伤禁忌：全天禁咖啡/辣椒/膨化食品</p>
+            </div>
+            <span class="day-principle">中医原理：滋补肾阴，截断耗阴路径</span>
+        </div>
+        
+        <div class="day-card">
+            <h3 class="day-title">DAY6</h3>
+            <div class="day-suggestions">
+                <p class="suggestion-item">高阶滋阴：午餐鸭肉冬瓜汤（自带保温饭盒）</p>
+                <p class="suggestion-item">工位功法：双手搓热捂眼睛（"熨目"护肝阴）</p>
+                <p class="suggestion-item">声音管理：佩戴骨传导耳机接电话（减少耳道燥热）</p>
+            </div>
+            <span class="day-principle">中医原理：血肉有情之品补阴，减少感官耗能</span>
+        </div>
+        
+        <div class="day-card">
+            <h3 class="day-title">DAY7</h3>
+            <div class="day-suggestions">
+                <p class="suggestion-item">巩固闭环：晨起含服秋梨膏1勺（润肺阴）</p>
+                <p class="suggestion-item">环境优化：空调出风口挂湿纱布（防风燥）</p>
+                <p class="suggestion-item">终极存津：22:00前完成「还阳卧」姿势入睡</p>
+            </div>
+            <span class="day-principle">中医原理：金水相生，封藏阴精</span>
+        </div>
+    </div>
+</section>
+
+<!-- 痰湿质调理方案 -->
+<section class="plan-section" id="tanshi-plan">
+    <div class="plan-header">
+        <h2 class="plan-title">痰湿质7天调理方案</h2>
+        <p class="plan-principle">核心原则：开源（促代谢）截流（断湿源）</p>
+        <span class="plan-office">办公室适配：无需剧烈运动，低成本可持续</span>
+    </div>
+    <div class="plan-days">
+        <div class="day-card">
+            <h3 class="day-title">DAY1</h3>
+            <div class="day-suggestions">
+                <p class="suggestion-item">晨起排浊：玉米须茶500ml（煮水装保温杯）</p>
+                <p class="suggestion-item">工位运动：每坐1小时用力拍打大腿外侧胆经50次</p>
+                <p class="suggestion-item">饮食断湿：午餐凉拌莴笋丝+藜麦饭（去油腻餐盒）</p>
+            </div>
+            <span class="day-principle">中医原理：利水渗湿，疏通少阳经</span>
+        </div>
+        
+        <div class="day-card">
+            <h3 class="day-title">DAY2</h3>
+            <div class="day-suggestions">
+                <p class="suggestion-item">祛湿茶饮：陈皮5g+炒薏米10g焖泡代水</p>
+                <p class="suggestion-item">微汗排湿：接电话时原地踏步（速度120步/分钟）</p>
+                <p class="suggestion-item">环境防潮：工位抽屉放竹炭包吸湿</p>
+            </div>
+            <span class="day-principle">中医原理：醒脾化湿，阻断外湿</span>
+        </div>
+        
+        <div class="day-card">
+            <h3 class="day-title">DAY3</h3>
+            <div class="day-suggestions">
+                <p class="suggestion-item">穴位刺激：开会时按压丰隆穴（外踝尖上8寸）</p>
+                <p class="suggestion-item">动态祛湿：文件柜取物改用深蹲姿势（10次/组）</p>
+                <p class="suggestion-item">饮食升级：晚餐前喝萝卜鲫鱼汤（去浮油）</p>
+            </div>
+            <span class="day-principle">中医原理：化痰要穴，升降气机</span>
+        </div>
+        
+        <div class="day-card">
+            <h3 class="day-title">DAY4</h3>
+            <div class="day-suggestions">
+                <p class="suggestion-item">经络疏通：午休用经络拍打器敲打脾经（小腿内侧）</p>
+                <p class="suggestion-item">呼吸排浊：写报告时腹式呼吸（呼气延长至8秒）</p>
+                <p class="suggestion-item">祛湿禁忌：全天禁冷饮/奶茶/精制糖</p>
+            </div>
+            <span class="day-principle">中医原理：健脾利湿，断痰湿根源</span>
+        </div>
+        
+        <div class="day-card">
+            <h3 class="day-title">DAY5</h3>
+            <div class="day-suggestions">
+                <p class="suggestion-item">工位运动：用A4纸当阻力做扩胸运动（30次/小时）</p>
+                <p class="suggestion-item">祛湿午餐：冬瓜薏仁汤+蒸茼蒿（自带隔水炖盅）</p>
+                <p class="suggestion-item">习惯改良：改二郎腿为双足平踩矿泉水瓶滚动</p>
+            </div>
+            <span class="day-principle">中医原理：宣肺利水，改善气滞</span>
+        </div>
+        
+        <div class="day-card">
+            <h3 class="day-title">DAY6</h3>
+            <div class="day-suggestions">
+                <p class="suggestion-item">高阶祛湿：晨起生姜薄片贴肚脐（胶布固定2小时）</p>
+                <p class="suggestion-item">动态代谢：上下楼梯用螃蟹步横走（激活臀肌）</p>
+                <p class="suggestion-item">排水技巧：下班前贴墙抬腿15分钟（防下肢水肿）</p>
+            </div>
+            <span class="day-principle">中医原理：温阳化饮，通调水道</span>
+        </div>
+        
+        <div class="day-card">
+            <h3 class="day-title">DAY7</h3>
+            <div class="day-suggestions">
+                <p class="suggestion-item">巩固闭环：早餐红豆茯苓粥（电炖杯预约）</p>
+                <p class="suggestion-item">终极排浊：午间快走至后背发黏立即更衣</p>
+                <p class="suggestion-item">环境维护：工位换藤编坐垫（透气防臀汗）</p>
+            </div>
+            <span class="day-principle">中医原理：健脾利湿，断绝痰湿再生</span>
+        </div>
+    </div>
+</section>
+
+<!-- 湿热质调理方案 -->
+<section class="plan-section" id="shire-plan">
+    <div class="plan-header">
+        <h2 class="plan-title">湿热质7天调理方案</h2>
+        <p class="plan-principle">核心原则：给邪出路，分消走泄</p>
+        <span class="plan-office">办公室适配：隐形排毒，低成本可持续</span>
+    </div>
+    <div class="plan-days">
+        <div class="day-card">
+            <h3 class="day-title">DAY1</h3>
+            <div class="day-suggestions">
+                <p class="suggestion-item">晨起清肠：淡竹叶5g+荷叶3g煮水500ml</p>
+                <p class="suggestion-item">工位排毒：用硅胶刮痧板刮肘窝（每2小时3分钟）</p>
+                <p class="suggestion-item">饮食断热：午餐苦瓜炒蛋+绿豆饭（少油餐盒）</p>
+            </div>
+            <span class="day-principle">中医原理：通利三焦，截断湿热源</span>
+        </div>
+        
+        <div class="day-card">
+            <h3 class="day-title">DAY2</h3>
+            <div class="day-suggestions">
+                <p class="suggestion-item">茶饮升级：茵陈5g+蒲公英根3g焖泡代水</p>
+                <p class="suggestion-item">动态祛湿：文件柜取物时做侧弓步拉伸（左右各10秒）</p>
+                <p class="suggestion-item">皮肤护理：工位备茶树精油棉片擦拭油光区</p>
+            </div>
+            <span class="day-principle">中医原理：清肝胆湿热，透邪外出</span>
+        </div>
+        
+        <div class="day-card">
+            <h3 class="day-title">DAY3</h3>
+            <div class="day-suggestions">
+                <p class="suggestion-item">穴位刺激：开会时按压曲池穴（肘横纹外侧端）</p>
+                <p class="suggestion-item">微汗排浊：午休快走至腋下微潮立即更衣</p>
+                <p class="suggestion-item">环境降火：工位绿植换薄荷（清香化浊）</p>
+            </div>
+            <span class="day-principle">中医原理：清阳明经热，透发郁火</span>
+        </div>
+        
+        <div class="day-card">
+            <h3 class="day-title">DAY4</h3>
+            <div class="day-suggestions">
+                <p class="suggestion-item">经络疏通：用圆珠笔滚按小腿内侧（阴陵泉→三阴交）</p>
+                <p class="suggestion-item">饮食强化：下午茶吃凉拌马齿苋（焯水冷藏携带）</p>
+                <p class="suggestion-item">习惯改良：改二郎腿为双膝夹A4纸坐姿</p>
+            </div>
+            <span class="day-principle">中医原理：健脾利湿，改善气滞</span>
+        </div>
+        
+        <div class="day-card">
+            <h3 class="day-title">DAY5</h3>
+            <div class="day-suggestions">
+                <p class="suggestion-item">工位运动：每坐1小时做「八段锦-摇头摆尾去心火」</p>
+                <p class="suggestion-item">皮肤管理：用金银花纯露喷雾面部控油</p>
+                <p class="suggestion-item">终极断热：全天禁坚果/烧烤/榴莲</p>
+            </div>
+            <span class="day-principle">中医原理：交通心肾，清透伏火</span>
+        </div>
+        
+        <div class="day-card">
+            <h3 class="day-title">DAY6</h3>
+            <div class="day-suggestions">
+                <p class="suggestion-item">高阶清热：午餐芹菜炒藕带+薏米冬瓜汤</p>
+                <p class="suggestion-item">环境优化：竹纤维坐垫+亚麻靠背（透气散热）</p>
+                <p class="suggestion-item">排毒技巧：下班前拍打腘窝（委中穴）36次</p>
+            </div>
+            <span class="day-principle">中医原理：利湿通淋，给邪出路</span>
+        </div>
+        
+        <div class="day-card">
+            <h3 class="day-title">DAY7</h3>
+            <div class="day-suggestions">
+                <p class="suggestion-item">巩固闭环：晨练「六字诀-呼字功」泄脾湿</p>
+                <p class="suggestion-item">皮肤收尾：茶树精油点涂暗疮（棉签精准使用）</p>
+                <p class="suggestion-item">环境维护：空调温度≥26℃防毛孔闭塞</p>
+            </div>
+            <span class="day-principle">中医原理：釜底抽薪，防湿热复聚</span>
+        </div>
+    </div>
+</section>
+<!-- 血瘀质调理方案 -->
+<section class="plan-section" id="xueyu-plan">
+    <div class="plan-header">
+        <h2 class="plan-title">血瘀质7天调理方案</h2>
+        <p class="plan-principle">核心原则：以动促通，以温化滞</p>
+        <span class="plan-office">办公室适配：隐形化瘀，低成本高渗透</span>
+    </div>
+    <div class="plan-days">
+        <div class="day-card">
+            <h3 class="day-title">DAY1</h3>
+            <div class="day-suggestions">
+                <p class="suggestion-item">晨起活血：山楂5g+玫瑰花3朵煮水（装保温杯）</p>
+                <p class="suggestion-item">工位微动：每坐1小时快速搓热双手捂耳（促进末梢循环）</p>
+                <p class="suggestion-item">饮食化瘀：午餐加黑木耳炒洋葱（自带抗氧化餐盒）</p>
+            </div>
+            <span class="day-principle">中医原理：行气活血，温通经脉</span>
+        </div>
+        
+        <div class="day-card">
+            <h3 class="day-title">DAY2</h3>
+            <div class="day-suggestions">
+                <p class="suggestion-item">穴位刺激：开会时按压血海穴（膝盖内上2寸）</p>
+                <p class="suggestion-item">动态通络：文件柜取物时做「金鸡独立」姿势（左右各30秒）</p>
+                <p class="suggestion-item">皮肤活化：工位备滚轮按摩器放松小腿肌群</p>
+            </div>
+            <span class="day-principle">中医原理：引血归经，改善微循环</span>
+        </div>
+        
+        <div class="day-card">
+            <h3 class="day-title">DAY3</h3>
+            <div class="day-suggestions">
+                <p class="suggestion-item">经络疏通：午休用刮痧梳梳理头部督脉（从前发际至颈后）</p>
+                <p class="suggestion-item">化瘀茶饮：藏红花2根+陈皮1g焖泡代水（遵医嘱）</p>
+                <p class="suggestion-item">禁忌提醒：全天禁冰饮/紧身裤/久蹲姿势</p>
+            </div>
+            <span class="day-principle">中医原理：升发阳气，破除瘀阻</span>
+        </div>
+        
+        <div class="day-card">
+            <h3 class="day-title">DAY4</h3>
+            <div class="day-suggestions">
+                <p class="suggestion-item">工位运动：用弹力带做坐姿扩胸（30次/小时）</p>
+                <p class="suggestion-item">高阶活血：午餐必加姜黄粉0.5g（撒入主食）</p>
+                <p class="suggestion-item">环境优化：工位铺鹅卵石垫（穿袜踩踏刺激涌泉）</p>
+            </div>
+            <span class="day-principle">中医原理：宣通胸阳，引火下行</span>
+        </div>
+        
+        <div class="day-card">
+            <h3 class="day-title">DAY5</h3>
+            <div class="day-suggestions">
+                <p class="suggestion-item">微循环激活：接电话时用握力器（5分钟/次）</p>
+                <p class="suggestion-item">夜间强化：睡前用艾草精油按摩脚趾缝（行间/太冲穴）</p>
+                <p class="suggestion-item">化瘀禁忌：重要会议前禁浓茶（防气滞血瘀）</p>
+            </div>
+            <span class="day-principle">中医原理：疏肝利胆，气行血畅</span>
+        </div>
+        
+        <div class="day-card">
+            <h3 class="day-title">DAY6</h3>
+            <div class="day-suggestions">
+                <p class="suggestion-item">综合通络：晨练八段锦「背后七颠百病消」10遍</p>
+                <p class="suggestion-item">皮肤管理：用三七粉+蜂蜜调制面膜（午休时敷用</p>
+                <p class="suggestion-item">终极活化：下班前拍打肘窝/腘窝各36次</p>
+            </div>
+            <span class="day-principle">中医原理：震荡通脉，透邪外出</span>
+        </div>
+        
+        <div class="day-card">
+            <h3 class="day-title">DAY7</h3>
+            <div class="day-suggestions">
+                <p class="suggestion-item">巩固闭环：全天饮用丹参保心茶（遵医嘱）</p>
+                <p class="suggestion-item">动态收尾：上下楼梯时倒走（激活臀肌泵血）</p>
+                <p class="suggestion-item">环境维护：电脑屏保设红色动态波纹（潜意识促循环）</p>
+            </div>
+            <span class="day-principle">中医原理：温通心脉，长效维稳</span>
+        </div>
+    </div>
+</section>
+
+<!-- 气郁质调理方案 -->
+<section class="plan-section" id="qiyu-plan">
+    <div class="plan-header">
+        <h2 class="plan-title">气郁质7天调理方案</h2>
+        <p class="plan-principle">核心原则：开郁散结，重建气机循环</p>
+        <span class="plan-office">办公室适配：隐形情绪管理，低成本高渗透</span>
+    </div>
+    <div class="plan-days">
+        <div class="day-card">
+            <h3 class="day-title">DAY1</h3>
+            <div class="day-suggestions">
+                <p class="suggestion-item">晨起疏肝：玫瑰花5朵+橘络3g泡水（装晶透玻璃杯）</p>
+                <p class="suggestion-item">工位香疗：佛手柑精油香薰机（每2小时滴1滴）</p>
+                <p class="suggestion-item">气机启动：站立开会时微踮脚尖（刺激肝经）</p>
+            </div>
+            <span class="day-principle">中医原理：芳香醒脾，轻扬肝气</span>
+        </div>
+        
+        <div class="day-card">
+            <h3 class="day-title">DAY2</h3>
+            <div class="day-suggestions">
+                <p class="suggestion-item">穴位刺激：用笔帽按压膻中穴（两乳连线中点）</p>
+                <p class="suggestion-item">动态解郁：文件分类时做"蝴蝶式"坐姿（双足底相对）</p>
+                <p class="suggestion-item">情绪出口：午休折纸鹤并写上烦恼撕毁</p>
+            </div>
+            <span class="day-principle">中医原理：宽胸理气，柔筋缓急</span>
+        </div>
+        
+        <div class="day-card">
+            <h3 class="day-title">DAY3</h3>
+            <div class="day-suggestions">
+                <p class="suggestion-item">经络疏通：用经络梳从期门穴向章门穴梳肋（左右各30次）</p>
+                <p class="suggestion-item">食养升级：下午茶吃金桔蜜饯5颗（疏肝和胃）</p>
+                <p class="suggestion-item">禁忌提醒：全天禁咖啡/浓茶/碳酸饮料</p>
+            </div>
+            <span class="day-principle">中医原理：疏通肝经，截断气滞源</span>
+        </div>
+        
+        <div class="day-card">
+            <h3 class="day-title">DAY4</h3>
+            <div class="day-suggestions">
+                <p class="suggestion-item">工位运动：用弹力带做坐姿划船（激活背部膀胱经）</p>
+                <p class="suggestion-item">声音疗法：工作背景音设角调式音乐（《姑苏行》）</p>
+                <p class="suggestion-item">环境优化：工位挂风铃（促进气机流动）</p>
+            </div>
+            <span class="day-principle">中医原理：宣发郁气，通达太阳经</span>
+        </div>
+        
+        <div class="day-card">
+            <h3 class="day-title">DAY5</h3>
+            <div class="day-suggestions">
+                <p class="suggestion-item">高阶解郁：午餐加香菜拌陈皮丝（辛香行气）</p>
+                <p class="suggestion-item">微表情管理：电脑贴便签提醒"舒展眉头"</p>
+                <p class="suggestion-item">夜间强化：睡前推肝经（大腿内侧）100次</p>
+            </div>
+            <span class="day-principle">中医原理：以辛散结，解除肝郁</span>
+        </div>
+        
+        <div class="day-card">
+            <h3 class="day-title">DAY6</h3>
+            <div class="day-suggestions">
+                <p class="suggestion-item">综合调理：晨练八段锦"左右开弓似射雕"5遍</p>
+                <p class="suggestion-item">社交突破：主动分享办公室绿植分株（建立连接）</p>
+                <p class="suggestion-item">终极释压：下班前用力握拳-张开重复30次</p>
+            </div>
+            <span class="day-principle">中医原理：开宣肺气，破除郁结</span>
+        </div>
+        
+        <div class="day-card">
+            <h3 class="day-title">DAY7</h3>
+            <div class="day-suggestions">
+                <p class="suggestion-item">巩固闭环：全天佩戴朱砂手串（安神定志）</p>
+                <p class="suggestion-item">动态收尾：下班绕行花坛曲线路径（破除思维定势）</p>
+                <p class="suggestion-item">环境维护：工位换圆形鱼缸养斗鱼（水生木象）</p>
+            </div>
+            <span class="day-principle">中医原理：移情易性，长效维稳</span>
+        </div>
+    </div>
+</section>
+
+<!-- 特禀质调理方案 -->
+<section class="plan-section" id="tebing-plan">
+    <div class="plan-header">
+        <h2 class="plan-title">特禀质7天调理方案</h2>
+        <p class="plan-principle">核心原则：卫外固表，截断敏源</p>
+        <span class="plan-office">办公室适配：隐形防护，低成本高渗透</span>
+    </div>
+    <div class="plan-days">
+        <div class="day-card">
+            <h3 class="day-title">DAY1</h3>
+            <div class="day-suggestions">
+                <p class="suggestion-item">环境净化：工位配置HEPA过滤便携空气净化器</p>
+                <p class="suggestion-item">黏膜防护：医用级硅胶口罩（内置薄荷脑滤片）</p>
+                <p class="suggestion-item">茶饮固表：玉屏风茶（黄芪5g+白术3g+防风2g焖泡）</p>
+            </div>
+            <span class="day-principle">中医原理：补肺固表，御邪于外</span>
+        </div>
+        
+        <div class="day-card">
+            <h3 class="day-title">DAY2</h3>
+            <div class="day-suggestions">
+                <p class="suggestion-item">穴位刺激：开会时按压迎香穴（鼻翼外缘中点旁）</p>
+                <p class="suggestion-item">饮食避敏：午餐自带百合莲子粥（禁用海鲜/坚果）</p>
+                <p class="suggestion-item">工位清洁：用除螨湿巾擦拭键盘/电话机</p>
+            </div>
+            <span class="day-principle">中医原理：通利鼻窍，截断敏源</span>
+        </div>
+        
+        <div class="day-card">
+            <h3 class="day-title">DAY3</h3>
+            <div class="day-suggestions">
+                <p class="suggestion-item">动态固卫：午休时练习"鸟伸式"导引术（5遍）</p>
+                <p class="suggestion-item">皮肤屏障：工位备医用凡士林涂抹鼻腔黏膜</p>
+                <p class="suggestion-item">环境监控：手机连接PM2.5检测仪（保持＜30μg/m³）</p>
+            </div>
+            <span class="day-principle">中医原理：强健卫阳，修复屏障</span>
+        </div>
+        
+        <div class="day-card">
+            <h3 class="day-title">DAY4</h3>
+            <div class="day-suggestions">
+                <p class="suggestion-item">经络疏通：用滚珠瓶装紫草油推抹手臂肺经</p>
+                <p class="suggestion-item">免疫食养：下午茶饮紫苏叶3g+红枣2颗煮水</p>
+                <p class="suggestion-item">禁忌强化：全天禁香水/香薰/鲜花装饰</p>
+            </div>
+            <span class="day-principle">中医原理：宣肺透邪，减少刺激</span>
+        </div>
+        
+        <div class="day-card">
+            <h3 class="day-title">DAY5</h3>
+            <div class="day-suggestions">
+                <p class="suggestion-item">高阶防护：佩戴防蓝光眼镜+纳米薄膜防护面罩</p>
+                <p class="suggestion-item">肠道抗敏：早餐加益生菌粉（需冷藏保存）</p>
+                <p class="suggestion-item">终极避秽：中央空调出风口贴静电过滤棉</p>
+            </div>
+            <span class="day-principle">中医原理：肝肺同调，肠脑轴维稳</span>
+        </div>
+        
+        <div class="day-card">
+            <h3 class="day-title">DAY6</h3>
+            <div class="day-suggestions">
+                <p class="suggestion-item">皮肤急救：冷藏马齿苋汁湿敷发红部位（压缩面膜）</p>
+                <p class="suggestion-item">呼吸训练：文件归档时练习"丝"字诀呼吸</p>
+                <p class="suggestion-item">衣物防护：穿双层蚕丝内衣（防静电吸附尘螨）</p>
+            </div>
+            <span class="day-principle">中医原理：清热凉血，培元纳气</span>
+        </div>
+        
+        <div class="day-card">
+            <h3 class="day-title">DAY7</h3>
+            <div class="day-suggestions">
+                <p class="suggestion-item">巩固闭环：晨起生理盐水洗鼻（配备电动洗鼻器）</p>
+                <p class="suggestion-item">环境终控：工位铺铜离子抗菌桌垫</p>
+                <p class="suggestion-item">免疫记忆：下班前含服转移因子口服液1支（遵医嘱）</p>
+            </div>
+            <span class="day-principle">中医原理：物理截敏，生物调节</span>
+        </div>
+    </div>
+</section>
+
+
+        <!-- 其他体质方案部分... -->
+        <!-- 阳虚质、阴虚质等部分保持相同结构 -->
+
+        <!-- JavaScript -->
+        <script>
+            document.addEventListener('DOMContentLoaded', function() {
+                // 获取所有体质按钮和方案部分
+                const constitutionBtns = document.querySelectorAll('.constitution-btn');
+                const planSections = document.querySelectorAll('.plan-section');
+                
+                // 为每个按钮添加点击事件
+                constitutionBtns.forEach(btn => {
+                    btn.addEventListener('click', function() {
+                        // 移除所有按钮的active类
+                        constitutionBtns.forEach(b => b.classList.remove('active'));
+                        // 添加active类到当前按钮
+                        this.classList.add('active');
+                        
+                        // 获取目标方案的ID
+                        const targetId = this.getAttribute('data-type') + '-plan';
+                        
+                        // 隐藏所有方案部分
+                        planSections.forEach(section => {
+                            section.classList.remove('active');
+                        });
+                        
+                        // 显示目标方案部分
+                        document.getElementById(targetId).classList.add('active');
+                    });
+                });
+            });
+        </script>
+        <!-- 在原有的JavaScript代码之后添加以下内容 -->
+        <script>
+            // 通过URL参数自动显示对应体质方案
+            window.addEventListener('DOMContentLoaded', function() {
+                // 获取URL中的体质参数
+                const urlParams = new URLSearchParams(window.location.search);
+                const constitutionType = urlParams.get('type');
+                
+                if (constitutionType) {
+                    // 找到对应体质的按钮并触发点击
+                    const targetBtn = document.querySelector(`.constitution-btn[data-type="${constitutionType}"]`);
+                    if (targetBtn) {
+                        // 移除默认显示的平和质
+                        document.querySelector('.plan-section.active').classList.remove('active');
+                        document.querySelector('.constitution-btn.active').classList.remove('active');
+                        
+                        // 激活目标体质
+                        targetBtn.classList.add('active');
+                        document.getElementById(`${constitutionType}-plan`).classList.add('active');
+                        
+                        // 滚动到方案部分
+                        document.getElementById(`${constitutionType}-plan`).scrollIntoView({
+                            behavior: 'smooth'
+                        });
+                    }
+                }
+            });
+        </script>
+        
+
+    </div>
+</body>
+</html>

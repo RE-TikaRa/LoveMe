@@ -1,0 +1,826 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>莱蜜——您的中式养生助手</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <style>
+        /* 基础样式 */
+        :root {
+            --primary-color: #5d9e7f;
+            --secondary-color: #8ba888;
+            --accent-color: #d4b483;
+            --text-color: #333;
+            --light-bg: #f8f5ee;
+            --card-bg: #fff;
+        }
+      
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+      
+        body {
+            font-family: 'PingFang SC', 'Microsoft YaHei', sans-serif;
+            color: var(--text-color);
+            background-color: var(--light-bg);
+            line-height: 1.6;
+        }
+      
+        /* 布局样式 */
+        .container {
+            display: flex;
+            min-height: 100vh;
+        }
+      
+        /* 侧边导航栏 */
+        .sidebar {
+            width: 250px;
+            background: linear-gradient(135deg, #2d6a4e, #5d9e7f);
+            color: white;
+            padding: 30px 0;
+            box-shadow: 2px 0 10px rgba(0,0,0,0.1);
+            position: fixed;
+            height: 100vh;
+        }
+/* 新增LOGO样式 */
+.logo {
+    text-align: center;
+    margin-bottom: 40px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+}
+
+.logo-img {
+    width: 80px;
+    height: auto;
+    margin-bottom: 10px;
+}
+
+.logo h1 {
+    font-size: 24px;
+    color: var(--accent-color);
+    margin: 0;
+    padding: 0;
+    text-align: center;
+    width: 100%;
+}
+
+      
+        .logo i {
+            font-size: 36px;
+            color: var(--accent-color);
+        }
+      
+        .nav-menu {
+            list-style: none;
+        }
+      
+        .nav-menu li {
+            margin-bottom: 10px;
+        }
+      
+        .nav-menu a {
+            display: block;
+            color: white;
+            text-decoration: none;
+            padding: 12px 30px;
+            font-size: 16px;
+            transition: all 0.3s;
+        }
+      
+        .nav-menu a:hover, .nav-menu a.active {
+            background-color: rgba(255,255,255,0.1);
+            border-left: 4px solid var(--accent-color);
+        }
+      
+        .nav-menu i {
+            margin-right: 10px;
+            width: 20px;
+            text-align: center;
+        }
+      
+        /* 主内容区域 */
+        .main-content {
+            margin-left: 250px;
+            flex: 1;
+            padding: 30px;
+        }
+      
+        /* 欢迎横幅 */
+        .welcome-banner {
+            background: linear-gradient(135deg, #5d9e7f, #8ba888);
+            color: white;
+            padding: 40px;
+            border-radius: 10px;
+            margin-bottom: 30px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+            position: relative;
+            overflow: hidden;
+        }
+      
+        .banner-text h2 {
+            font-size: 28px;
+            margin-bottom: 10px;
+        }
+      
+        .banner-text p {
+            max-width: 600px;
+        }
+      
+        .banner-image {
+            position: absolute;
+            right: 40px;
+            top: 50%;
+            transform: translateY(-50%);
+            width: 150px;
+            opacity: 0.8;
+        }
+      
+        /* 主模块卡片 */
+        .section-title {
+            font-size: 24px;
+            color: var(--primary-color);
+            margin: 40px 0 20px;
+            padding-bottom: 10px;
+            border-bottom: 2px solid #eee;
+            display: flex;
+            align-items: center;
+        }
+      
+        .section-title i {
+            margin-right: 10px;
+            font-size: 28px;
+        }
+      
+        /* 体质测试模块 */
+        .test-card {
+            background-color: var(--card-bg);
+            border-radius: 10px;
+            padding: 30px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+            margin-bottom: 30px;
+            transition: all 0.3s;
+        }
+      
+        .test-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 20px rgba(0,0,0,0.1);
+        }
+      
+        .test-content {
+            display: flex;
+            align-items: center;
+            gap: 30px;
+        }
+      
+        .test-image {
+            width: 200px;
+            border-radius: 10px;
+        }
+      
+        .test-text h3 {
+            font-size: 20px;
+            margin-bottom: 15px;
+            color: var(--primary-color);
+        }
+        .test-text p {
+            margin-bottom: 20px;
+            color: #666;
+        }
+      
+        .btn {
+            display: inline-block;
+            background-color: var(--primary-color);
+            color: white;
+            padding: 12px 30px;
+            border-radius: 6px;
+            text-decoration: none;
+            font-weight: bold;
+            transition: all 0.3s;
+            border: none;
+            cursor: pointer;
+        }
+      
+        .btn:hover {
+            background-color: #4a7d65;
+            transform: translateY(-2px);
+            box-shadow: 0 5px 10px rgba(0,0,0,0.1);
+        }
+      
+        /* 小妙方网格 */
+        .recipes-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 20px;
+            margin-bottom: 30px;
+        }
+      
+        .recipe-card {
+            background-color: var(--card-bg);
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+            transition: all 0.3s;
+        }
+      
+        .recipe-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 20px rgba(0,0,0,0.1);
+        }
+      
+        .recipe-image {
+            height: 180px;
+            background-size: cover;
+            background-position: center;
+        }
+      
+        .recipe-content {
+            padding: 20px;
+        }
+      
+        .recipe-title {
+            font-size: 18px;
+            margin-bottom: 10px;
+            color: var(--primary-color);
+        }
+      
+        .recipe-desc {
+            color: #666;
+            font-size: 14px;
+            margin-bottom: 15px;
+        }
+      
+        .recipe-meta {
+            display: flex;
+            justify-content: space-between;
+            font-size: 13px;
+            color: #999;
+        }
+      
+        /* 药材卡片网格 */
+        .herbs-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+            gap: 20px;
+            margin-bottom: 30px;
+        }
+      
+        .herb-card {
+            background-color: var(--card-bg);
+            border-radius: 10px;
+            padding: 20px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+            text-align: center;
+            transition: all 0.3s;
+        }
+      
+        .herb-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 20px rgba(0,0,0,0.1);
+        }
+      
+        .herb-icon {
+            width: 80px;
+            height: 80px;
+            background-color: #f0f7f3;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 15px;
+            color: var(--primary-color);
+            font-size: 36px;
+        }
+      
+        .herb-name {
+            font-weight: bold;
+            margin-bottom: 5px;
+            color: var(--primary-color);
+        }
+      
+        .herb-effect {
+            color: #666;
+            font-size: 13px;
+        }
+      
+        /* 新增按钮组样式 */
+        .button-group {
+            display: flex;
+            gap: 15px;
+            margin-top: 20px;
+            align-items: center;
+        }
+        /* 历史记录按钮样式 */
+        .history-btn {
+            display: inline-block;
+            background-color: var(--secondary-color);
+            color: white;
+            padding: 10px 20px;
+            border-radius: 6px;
+            text-decoration: none;
+            font-size: 14px;
+            margin-top: 15px;
+            transition: all 0.3s;
+        }
+      
+        .history-btn:hover {
+            background-color: #769c74;
+            transform: translateY(-2px);
+        }
+        /* 在现有样式后面添加 */
+.nav-menu li:last-child {
+    margin-top: 30px;
+    position: relative;
+}
+
+.nav-menu li:last-child::before {
+    content: "";
+    display: block;
+    width: 80%;
+    height: 1px;
+    background: rgba(255,255,255,0.2);
+    margin: 15px auto;
+}
+
+.nav-menu li a i.fa-user-circle {
+    color: var(--accent-color);
+    font-size: 18px;
+}
+
+
+
+      
+        /* 响应式设计 */
+        @media (max-width: 992px) {
+            .sidebar {
+                width: 70px;
+                padding: 20px 0;
+            }
+          
+            .logo h1, .nav-menu span {
+                display: none;
+            }
+          
+            .nav-menu a {
+                text-align: center;
+                padding: 15px 0;
+            }
+          
+            .nav-menu i {
+                margin-right: 0;
+                font-size: 20px;
+            }
+          
+            .main-content {
+                margin-left: 70px;
+            }
+        }
+      
+        @media (max-width: 768px) {
+            .test-content {
+                flex-direction: column;
+                text-align: center;
+            }
+          
+            .test-image {
+                width: 100%;
+                max-width: 300px;
+            }
+          
+            .banner-image {
+                display: none;
+            }
+        }
+        @media (max-width: 480px) {
+            .button-group {
+                flex-direction: column;
+                gap: 10px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <aside class="sidebar">
+            <div class="logo">
+                <style>
+                    .logo-img {
+                      max-width: 100%;  /* 图片宽度不超过父容器宽度 */
+                      height: auto;     /* 高度自适应，保持原始比例 */
+                      display: block;   /* 避免行内元素的底部间隙问题 */
+                    }
+                  </style>
+                <!-- 修改图片路径为相对路径，确保图片在项目目录中 -->
+                <img src="./img/莱蜜LOGO.png" alt="莱蜜LOGO" class="logo-img">
+                <h1>莱 蜜</h1>
+            </div>
+            <ul class="nav-menu">
+                <li><a href="./index.html" class="active"><i class="fas fa-home"></i><span>首页</span></a></li>
+                <li><a href="./test/index.html"><i class="fas fa-clipboard-check"></i><span>体质测试</span></a></li>
+                <li><a href="./results/index.html"><i class="fas fa-chart-pie"></i><span>测试结果</span></a></li>
+                <li><a href="./plan/index.html"><i class="fas fa-calendar-alt"></i><span>调理规划</span></a></li>
+                <li><a href="./profile/index.html"><i class="fas fa-user-circle"></i><span>个人中心</span></a></li>
+            </ul>                    
+        </aside>
+        
+        
+      
+        <!-- 主内容区域 -->
+        <main class="main-content">
+            <!-- 欢迎横幅 - 保持不变 -->
+            <section class="welcome-banner">
+                <div class="banner-text">
+                    <h2>办公室中医养生调理</h2>
+                    <p>为您提供专业的体质测试、养生茶饮配方和中药材知识，帮助您在繁忙的工作中保持身心健康。</p>
+                </div>
+                <img src="./img/home.png" alt="办公室养生" class="banner-image">
+
+            </section>
+                       <!-- 体质测试模块 - 修改按钮布局 -->
+                       <section>
+                        <h2 class="section-title"><i class="fas fa-clipboard-check"></i>体质测试</h2>
+                        <div class="test-card">
+                            <div class="test-content">
+                                <!-- 修改后的图片路径 -->
+                                <img src="./img/测试.png" alt="体质测试" class="test-image">
+                                <div class="test-text">
+                                    <h3>中医体质测试问卷</h3>
+                                    <p>根据中华中医药学会发布的《中医体质分类与判定》标准，本问卷将帮助您了解自己的中医体质类型...</p>
+                                    <div class="button-group">
+                                        <a href="./test/index.html" class="btn">开始测试</a>
+                                        <a href="./results/index.html" class="history-btn">
+                                            <i class="fas fa-history"></i> 查看历史记录
+                                        </a>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </section>
+                                        
+          
+            <!-- 小妙方模块 - 更新后的10款茶饮 -->
+<section>
+    <h2 class="section-title"><i class="fas fa-mug-hot"></i>小妙"方"</h2>
+    <div class="recipes-grid">
+        <!-- 1. 双花护眼茶 -->
+        <div class="recipe-card">
+            <div class="recipe-image" style="background-image: url('./img/小妙方/双花护眼茶.jpg'); background-color: #f0f7f3;"></div>
+            <div class="recipe-content">
+                <h3 class="recipe-title">双花护眼茶 👓</h3>
+                <p class="recipe-desc">
+                    <strong>材料：</strong>菊花5朵、枸杞15粒、决明子3g<br>
+                    <strong>功效：</strong>缓解眼疲劳、预防干眼症<br>
+                    <span style="color:var(--primary-color)">✓电脑族</span> <span style="color:#e74c3c">✘腹泻者</span>
+                </p>
+                <div class="recipe-meta">
+                    <span><i class="fas fa-clock"></i> 焖泡5分钟</span>
+                    <span><i class="fas fa-lightbulb"></i> 可加柠檬片</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- 2. 元气参芪茶 -->
+        <div class="recipe-card">
+            <div class="recipe-image" style="background-image: url('./img/小妙方/元气参参茶.jpg'); background-color: #fff8e6;"></div>
+            <div class="recipe-content">
+                <h3 class="recipe-title">元气参芪茶 💪</h3>
+                <p class="recipe-desc">
+                    <strong>材料：</strong>西洋参3g、黄芪5g、红枣2颗<br>
+                    <strong>功效：</strong>对抗疲劳、增强免疫力<br>
+                    <span style="color:var(--primary-color)">✓加班族</span> <span style="color:#e74c3c">✘感冒时</span>
+                </p>
+                <div class="recipe-meta">
+                    <span><i class="fas fa-clock"></i> 煮10分钟</span>
+                    <span><i class="fas fa-heart"></i> 甘甜参香</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- 3. 三陈消食茶 -->
+        <div class="recipe-card">
+            <div class="recipe-image" style="background-image: url('./img/小妙方/三陈消食茶.jpg'); background-color: #f9f0ff;"></div>
+            <div class="recipe-content">
+                <h3 class="recipe-title">三陈消食茶 🕒</h3>
+                <p class="recipe-desc">
+                    <strong>材料：</strong>陈皮5g、山楂5片、麦芽3g<br>
+                    <strong>功效：</strong>助消化、消腹胀<br>
+                    <em>饭后1小时饮用最佳</em>
+                </p>
+                <div class="recipe-meta">
+                    <span><i class="fas fa-flask"></i> 促胃液分泌</span>
+                    <span><i class="fas fa-recycle"></i> 反复冲泡</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- 4. 安神助眠茶 -->
+        <div class="recipe-card">
+            <div class="recipe-image" style="background-image: url('./img/小妙方/安神助眠茶.jpg'); background-color: #e6f3ff;"></div>
+            <div class="recipe-content">
+                <h3 class="recipe-title">安神助眠茶 🌙</h3>
+                <p class="recipe-desc">
+                    <strong>材料：</strong>酸枣仁10g、茯苓5g、桂圆5颗<br>
+                    <strong>功效：</strong>改善睡眠质量<br>
+                    <em>睡前2小时饮用</em>
+                </p>
+                <div class="recipe-meta">
+                    <span><i class="fas fa-brain"></i> 镇静作用</span>
+                    <span><i class="fas fa-clock"></i> 煮15分钟</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- 5. 清火双花茶 -->
+        <div class="recipe-card">
+            <div class="recipe-image" style="background-image: url('./img/小妙方/清火双花茶.jpg'); background-color: #fff0f0;"></div>
+            <div class="recipe-content">
+                <h3 class="recipe-title">清火双花茶 🔥</h3>
+                <p class="recipe-desc">
+                    <strong>材料：</strong>金银花3g、菊花5朵、薄荷3片<br>
+                    <strong>功效：</strong>缓解喉咙痛、口腔溃疡<br>
+                    <span style="color:#e74c3c">✘经期慎用</span>
+                </p>
+                <div class="recipe-meta">
+                    <span><i class="fas fa-clock"></i> 冲泡3分钟</span>
+                    <span><i class="fas fa-temperature-high"></i> 沸水为宜</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- 6. 女神玫瑰饮 -->
+        <div class="recipe-card">
+            <div class="recipe-image" style="background-image: url('./img/小妙方/女神玫瑰饮.jpg'); background-color: #fff0f5;"></div>
+            <div class="recipe-content">
+                <h3 class="recipe-title">女神玫瑰饮 🌸</h3>
+                <p class="recipe-desc">
+                    <strong>材料：</strong>玫瑰花8朵、桑葚10粒、红糖<br>
+                    <strong>功效：</strong>调经养颜、缓解经前不适<br>
+                    <em>80℃水温保留花青素</em>
+                </p>
+                <div class="recipe-meta">
+                    <span><i class="fas fa-spa"></i> 改善肤色</span>
+                    <span><i class="fas fa-venus"></i> 女性调理</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- 7. 祛湿五叶茶 -->
+        <div class="recipe-card">
+            <div class="recipe-image" style="background-image: url('./img/小妙方/去湿五叶茶.jpg'); background-color: #f0fff4;"></div>
+            <div class="recipe-content">
+                <h3 class="recipe-title">祛湿五叶茶 ☔️</h3>
+                <p class="recipe-desc">
+                    <strong>材料：</strong>荷叶3g、藿香叶3g、佩兰叶3g<br>
+                    <strong>功效：</strong>化解头重、肢体困倦<br>
+                    <em>舌苔厚腻者适用</em>
+                </p>
+                <div class="recipe-meta">
+                    <span><i class="fas fa-cloud-rain"></i> 梅雨季推荐</span>
+                    <span><i class="fas fa-toilet"></i> 大便粘滞</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- 8. 金桔秋梨茶 -->
+        <div class="recipe-card">
+            <div class="recipe-image" style="background-image: url('./img/小妙方/金桔秋梨茶.jpg'); background-color: #fffaf0;"></div>
+            <div class="recipe-content">
+                <h3 class="recipe-title">金桔秋梨茶 🍂</h3>
+                <p class="recipe-desc">
+                    <strong>材料：</strong>金桔2颗、雪梨3片、冰糖<br>
+                    <strong>功效：</strong>秋季润燥、预防干咳<br>
+                    <em>可加川贝母增强效果</em>
+                </p>
+                <div class="recipe-meta">
+                    <span><i class="fas fa-clock"></i> 煮10分钟</span>
+                    <span><i class="fas fa-leaf"></i> 润燥佳品</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- 9. 三降养生茶 -->
+        <div class="recipe-card">
+            <div class="recipe-image" style="background-image: url('./img/小妙方/三降养生茶.jpg'); background-color: #f0f8ff;"></div>
+            <div class="recipe-content">
+                <h3 class="recipe-title">三降养生茶 📉</h3>
+                <p class="recipe-desc">
+                    <strong>材料：</strong>绞股蓝3g、杜仲叶3g、山楂5片<br>
+                    <strong>功效：</strong>辅助调节三高<br>
+                    <span style="color:#e74c3c">服药需间隔2小时</span>
+                </p>
+                <div class="recipe-meta">
+                    <span><i class="fas fa-heartbeat"></i> 血压/血糖/血脂</span>
+                    <span><i class="fas fa-calendar"></i> 每日1剂</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- 10. 解酒护肝茶 -->
+        <div class="recipe-card">
+            <div class="recipe-image" style="background-image: url('./img/小妙方/解酒护肝茶.jpg'); background-color: #fffaf5;"></div>
+            <div class="recipe-content">
+                <h3 class="recipe-title">解酒护肝茶 🍷</h3>
+                <p class="recipe-desc">
+                    <strong>材料：</strong>葛根5g、枳椇子3g、菊花3朵<br>
+                    <strong>功效：</strong>加速酒精代谢<br>
+                    <em>应酬前后饮用</em>
+                </p>
+                <div class="recipe-meta">
+                    <span><i class="fas fa-flask"></i> 降低乙醇浓度</span>
+                    <span><i class="fas fa-fire"></i> 煮沸更佳</span>
+                </div>
+            </div>
+        </div>
+        <!-- 在原有recipes-grid闭合标签前添加这两个卡片 -->
+
+        <!-- 11. 乌发三黑茶 -->
+        <div class="recipe-card">
+            <div class="recipe-image" style="background-image: url('./img/小妙方/乌发三黑茶.jpg'); background-color: #f5f0ff;"></div>
+            <div class="recipe-content">
+                <h3 class="recipe-title">乌发三黑茶 ✨</h3>
+                <p class="recipe-desc">
+                    <strong>材料：</strong>黑芝麻10g、黑豆15粒、制何首乌3g<br>
+                    <strong>做法：</strong>材料打粉后冲泡或煮粥<br>
+                    <strong>功效：</strong>改善白发脱发<br>
+                    <span style="color:var(--primary-color);background:#f0f0f0;padding:2px 5px;border-radius:3px;">
+                        <i class="fas fa-calendar-alt"></i> 疗程：3个月+
+                    </span>
+                </p>
+                <div class="recipe-meta">
+                    <span><i class="fas fa-mortar-pestle"></i> 需打粉处理</span>
+                    <span><i class="fas fa-bowl-rice"></i> 可煮粥食用</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- 12. 清咽利喉茶 -->
+        <div class="recipe-card">
+            <div class="recipe-image" style="background-image: url('./img/小妙方/清咽利喉茶.jpg'); background-color: #f0f8ff;"></div>
+            <div class="recipe-content">
+                <h3 class="recipe-title">清咽利喉茶 🎤</h3>
+                <p class="recipe-desc">
+                    <strong>材料：</strong>胖大海1颗、麦冬5g、甘草3片<br>
+                    <strong>做法：</strong>胖大海先泡发，再混合冲泡<br>
+                    <strong>功效：</strong>教师/主播嗓音保护
+                </p>
+                <div class="recipe-meta">
+                    <span style="color:#3498db;">
+                        <i class="fas fa-chalkboard-teacher"></i> 用嗓人群
+                    </span>
+                    <span><i class="fas fa-expand"></i> 泡发膨胀</span>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+          
+            <!-- 常见药材模块 -->
+            <!-- 尝百草模块 - 更新为专业药材展示 -->
+<section>
+    <h2 class="section-title"><i class="fas fa-spa"></i>尝百草</h2>
+    <div class="herbs-grid">
+        <!-- 人参 -->
+<!-- 人参卡片修改版 -->
+<div class="herb-card">
+    <div class="herb-icon" style="background-color: #fff0f0; border-radius: 50%; overflow: hidden; padding:0;">
+        <img src="./img/中药材/人参.jpg" alt="人参" 
+             style="width:100%; height:100%; object-fit: cover; display: block;">
+    </div>
+    <h4 class="herb-name">人参</h4>
+    <p class="herb-effect">
+        大补元气，复脉固脱<br>
+        <span style="color:#666;font-size:12px;">生津安神 | 气血双补</span>
+    </p>
+</div>
+
+
+        <!-- 黄芪 -->
+        <div class="herb-card">
+            <div class="herb-icon" style="background-color: #fff0f0; border-radius: 50%; overflow: hidden; padding:0;">
+                <img src="./img/中药材/黄芪.jpg" alt="人参" 
+                     style="width:100%; height:100%; object-fit: cover; display: block;">
+            </div>
+            <h4 class="herb-name">黄芪</h4>
+            <p class="herb-effect">
+                补气升阳，益卫固表<br>
+                <span style="color:#666;font-size:12px;">利水消肿 | 健脾益气</span>
+            </p>
+        </div>
+
+        <!-- 金银花 -->
+        <div class="herb-card">
+            <div class="herb-icon" style="background-color: #fff0f0; border-radius: 50%; overflow: hidden; padding:0;">
+                <img src="./img/中药材/金银花.jpg" alt="人参" 
+                     style="width:100%; height:100%; object-fit: cover; display: block;">
+            </div>
+            <h4 class="herb-name">金银花</h4>
+            <p class="herb-effect">
+                清热解毒，疏散风热<br>
+                <span style="color:#666;font-size:12px;">消炎退肿 | 外感风热</span>
+            </p>
+        </div>
+
+        <!-- 菊花 -->
+        <div class="herb-card">
+            <div class="herb-icon" style="background-color: #fff0f0; border-radius: 50%; overflow: hidden; padding:0;">
+                <img src="./img/中药材/菊花.jpg" alt="人参" 
+                     style="width:100%; height:100%; object-fit: cover; display: block;">
+            </div>
+            <h4 class="herb-name">菊花</h4>
+            <p class="herb-effect">
+                散风清热，平肝明目<br>
+                <span style="color:#666;font-size:12px;">清热解毒 | 降压安神</span>
+            </p>
+        </div>
+
+        <!-- 陈皮 -->
+        <div class="herb-card">
+            <div class="herb-icon" style="background-color: #fff0f0; border-radius: 50%; overflow: hidden; padding:0;">
+                <img src="./img/中药材/陈皮.jpg" alt="人参" 
+                     style="width:100%; height:100%; object-fit: cover; display: block;">
+            </div>
+            <h4 class="herb-name">陈皮</h4>
+            <p class="herb-effect">
+                理气健脾，燥湿化痰<br>
+                <span style="color:#666;font-size:12px;">消食和胃 | 胸腹胀满</span>
+            </p>
+        </div>
+
+        <!-- 枳实 -->
+        <div class="herb-card">
+            <div class="herb-icon" style="background-color: #fff0f0; border-radius: 50%; overflow: hidden; padding:0;">
+                <img src="./img/中药材/枳实.jpg" alt="人参" 
+                     style="width:100%; height:100%; object-fit: cover; display: block;">
+            </div>
+            <h4 class="herb-name">枳实</h4>
+            <p class="herb-effect">
+                破气消积，化痰除痞<br>
+                <span style="color:#666;font-size:12px;">通便导滞 | 食积停滞</span>
+            </p>
+        </div>
+
+        <!-- 茯苓 -->
+        <div class="herb-card">
+            <div class="herb-icon" style="background-color: #fff0f0; border-radius: 50%; overflow: hidden; padding:0;">
+                <img src="./img/中药材/茯苓.jpg" alt="人参" 
+                     style="width:100%; height:100%; object-fit: cover; display: block;">
+            </div>
+            <h4 class="herb-name">茯苓</h4>
+            <p class="herb-effect">
+                利水渗湿，健脾宁心<br>
+                <span style="color:#666;font-size:12px;">安神养心 | 水肿尿少</span>
+            </p>
+        </div>
+
+        <!-- 薏苡仁 -->
+        <div class="herb-card">
+            <div class="herb-icon" style="background-color: #fff0f0; border-radius: 50%; overflow: hidden; padding:0;">
+                <img src="./img/中药材/薏苡仁.jpg" alt="人参" 
+                     style="width:100%; height:100%; object-fit: cover; display: block;">
+            </div>
+            <h4 class="herb-name">薏苡仁</h4>
+            <p class="herb-effect">
+                利水渗湿，健脾止泻<br>
+                <span style="color:#666;font-size:12px;">清热排脓 | 美白养颜</span>
+            </p>
+        </div>
+
+        <!-- 丹参 -->
+        <div class="herb-card">
+            <div class="herb-icon" style="background-color: #fff0f0; border-radius: 50%; overflow: hidden; padding:0;">
+                <img src="./img/中药材/丹参.jpg" alt="人参" 
+                     style="width:100%; height:100%; object-fit: cover; display: block;">
+            </div>
+            <h4 class="herb-name">丹参</h4>
+            <p class="herb-effect">
+                活血祛瘀，通经止痛<br>
+                <span style="color:#666;font-size:12px;">清心除烦 | 心血管养护</span>
+            </p>
+        </div>
+
+        <!-- 川芎 -->
+        <div class="herb-card">
+            <div class="herb-icon" style="background-color: #fff0f0; border-radius: 50%; overflow: hidden; padding:0;">
+                <img src="./img/中药材/川穹.jpg" alt="人参" 
+                     style="width:100%; height:100%; object-fit: cover; display: block;">
+            </div>
+            <h4 class="herb-name">川芎</h4>
+            <p class="herb-effect">
+                活血行气，祛风止痛<br>
+                <span style="color:#666;font-size:12px;">调经止痛 | 头痛风湿</span>
+            </p>
+        </div>
+    </div>
+</section>
+
+                        </main>
+                    </div>
+                </body>
+                </html>
+                
